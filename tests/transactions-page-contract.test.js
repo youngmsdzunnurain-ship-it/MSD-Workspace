@@ -59,11 +59,23 @@ test('transaction watermark and content overlay match the Contributions workspac
   assert.doesNotMatch(css, /body::before\s*\{/);
 });
 
-test('printed transaction receipt fills the printable A4 page and keeps the logo visible', () => {
+test('printed transaction receipt restores the compact half-page layout and keeps the logo visible', () => {
   const css = read('transactions/transactions.css');
-  assert.match(css, /@media print[\s\S]*?\.receipt\s*\{[^}]*min-height:\s*283mm/s);
-  assert.match(css, /@media print[\s\S]*?\.receipt-content\s*\{[^}]*flex:\s*1/s);
+  const printCss = css.slice(css.indexOf('@media print {'));
+  const receiptRule = printCss.match(/\.receipt\s*\{([^}]*)\}/s)?.[1] || '';
+  const contentRule = printCss.match(/\.receipt-content\s*\{([^}]*)\}/s)?.[1] || '';
+  assert.doesNotMatch(receiptRule, /min-height:\s*283mm/);
+  assert.doesNotMatch(contentRule, /flex:\s*1/);
+  assert.match(contentRule, /padding:\s*8px 10px/);
   assert.match(css, /\.receipt-brand img\s*\{[^}]*background:\s*#fff/s);
+});
+
+test('receipt footer displays the complete SkyleLight copyright line', () => {
+  for (const page of ['transactions/transactions.html', 'transactions/transactions-demo.html']) {
+    const html = read(page);
+    const footer = html.match(/<footer class="receipt-footer">([\s\S]*?)<\/footer>/)?.[1] || '';
+    assert.match(footer, /SkyleLight Technology Limited © 2024 All Rights Reserved\./);
+  }
 });
 
 test('transaction receipt print stylesheet targets a compact single A4 page', () => {
