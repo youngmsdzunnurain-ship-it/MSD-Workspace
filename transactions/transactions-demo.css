@@ -1,0 +1,23 @@
+.demo-ribbon {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 9px 14px;
+  background: #fff3d9;
+  border-bottom: 1px solid #f0d28d;
+  color: #704900;
+  font-size: 11px;
+  text-align: center;
+}
+.demo-ribbon strong {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #8c5a00;
+  color: #fff;
+  font-size: 9px;
+  letter-spacing: .8px;
+}
