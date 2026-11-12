@@ -25,8 +25,19 @@
   const receiptContent = $('receipt-content');
   const printButton = $('print-details');
 
-  function setNotice(message, kind = 'error') {
-    notice.textContent = message;
+  function setNotice(message, kind = 'error', retryAction = null) {
+    notice.replaceChildren();
+    const text = document.createElement('span');
+    text.textContent = message;
+    notice.append(text);
+    if (typeof retryAction === 'function') {
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'button button-secondary notice-retry';
+      retry.textContent = 'Retry';
+      retry.addEventListener('click', retryAction);
+      notice.append(retry);
+    }
     notice.className = 'notice ' + kind;
     notice.hidden = false;
   }
@@ -196,6 +207,10 @@
       main.className = 'transaction-main';
       appendText(main, 'span', 'transaction-type', transaction.type || 'Transaction');
       appendText(main, 'span', 'transaction-description', transaction.description || 'No description provided');
+      if (Core.isAirtimeOrData(transaction.type) && Core.hasDisplayValue(transaction.recipient_phone) &&
+          !String(transaction.description || '').includes(String(transaction.recipient_phone))) {
+        appendText(main, 'span', 'transaction-recipient', 'Recipient: ' + transaction.recipient_phone);
+      }
       appendText(main, 'span', 'transaction-date', Core.formatDateTime(transaction.created_at));
 
       const amount = appendText(row, 'span', 'transaction-amount ' + (incoming ? 'in' : 'out'),
@@ -271,10 +286,14 @@
         : (error.message || 'Could not load transactions. Please try again.');
       renderState('error', message);
       } else {
+        const retryable = !error.httpStatus || error.httpStatus >= 500 ||
+          error.code === 'NON_JSON_RESPONSE';
         const message = (!error.httpStatus || error.code === 'NON_JSON_RESPONSE')
           ? 'Could not reach the server, please try again.'
           : (error.message || 'Could not load transactions. Please try again.');
-        setNotice(message, 'error');
+        setNotice(message, 'error', retryable
+          ? () => loadHistory({ month: state.month, page: state.page })
+          : null);
       }
     } finally {
       if (requestId === state.historyRequest) {
@@ -348,7 +367,11 @@
     }
     if (transaction.receiver) {
       addField(partiesGrid, 'Receiver name', transaction.receiver.name);
-      addField(partiesGrid, 'Receiver account / phone', transaction.receiver.account);
+      const receiverAccount = transaction.receiver.account;
+      const sameAsRecipientPhone = Core.isAirtimeOrData(transaction.type) &&
+        Core.hasDisplayValue(transaction.recipient_phone) &&
+        String(receiverAccount) === String(transaction.recipient_phone);
+      if (!sameAsRecipientPhone) addField(partiesGrid, 'Receiver account / phone', receiverAccount);
       addField(partiesGrid, 'Receiver bank', transaction.receiver.bank);
     }
     if (Core.isAirtimeOrData(transaction.type)) {
