@@ -16,6 +16,12 @@ test('formats zero without inventing a direction', () => {
   assert.equal(core.formatSignedAmount(0), '₦0.00');
 });
 
+test('does not turn missing signed amounts into a false zero balance', () => {
+  assert.equal(core.formatSignedAmount(null), '—');
+  assert.equal(core.formatSignedAmount(undefined), '—');
+  assert.equal(core.formatSignedAmount(''), '—');
+});
+
 test('uses distinct classes for known statuses and neutral styling for unknown values', () => {
   assert.equal(core.statusClass('Successful'), 'successful');
   assert.equal(core.statusClass('Pending'), 'pending');
