@@ -126,6 +126,7 @@ The API client currently defines these routes:
 | Contribution data | `/api/contributions` | POST |
 | Prepare a contribution | `/api/contributions` | POST |
 | Submit a contribution | `/api/contributions` | POST |
+| Transaction monitoring | `/api/transactions` | POST (`fetch-transactions`, `fetch-transaction-details`) |
 | Market records | Not configured | Not available through the generic client |
 
 These are frontend route settings, not proof that the backend routes are deployed or operational.
@@ -169,6 +170,7 @@ No `contribution.php` file or matching PHP endpoint was found in the Web Two pro
 
 - `scripts/general-scripts.js` is currently a placeholder; frontend page-access restrictions are not implemented.
 - The Market page is a placeholder and has no configured Market API endpoint.
+- Transaction monitoring is implemented in `transactions/`; verify the deployed login route matches `LOGIN_URL` in `transactions/transactions.js`.
 - Live API and payment flows have not been end-to-end tested in a browser.
 - Confirm the backend profile-photo URL field before relying on it.
 - `js/api.js` remains a shared API module; it has not been split into separate contribution and Market modules.
@@ -231,6 +233,9 @@ node --check js/api.js
 node --check js/common.js
 node --check js/contributions.js
 node --check js/market.js
+node --check transactions/transactions-core.js
+node --check transactions/transactions.js
+node --test tests/transactions-core.test.js tests/transactions-api.test.js
 ```
 
 A successful syntax check does not prove that the backend works or that every interface interaction is correct.
