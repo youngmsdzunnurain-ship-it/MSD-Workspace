@@ -434,10 +434,7 @@ button:focus-visible, select:focus-visible {
   }
   .details-dialog { width: 100% !important; margin: 0 !important; }
   .receipt {
-    display: flex !important;
-    flex-direction: column !important;
     width: 100% !important;
-    min-height: 283mm !important;
     max-width: none !important;
     overflow: visible !important;
     border: 1px solid #dce3ed !important;
@@ -466,15 +463,9 @@ button:focus-visible, select:focus-visible {
   .receipt-heading .eyebrow { margin: 0 0 2px !important; font-size: 6px !important; }
   .receipt-heading h1 { font-size: 15px !important; }
   .receipt-heading p { margin-top: 2px !important; font-size: 7px !important; }
-  .receipt-content {
-    display: flex !important;
-    flex: 1 0 auto !important;
-    flex-direction: column !important;
-    justify-content: space-around !important;
-    padding: 12px 14px !important;
-  }
+  .receipt-content { padding: 8px 10px !important; }
   .receipt-section {
-    margin: 0 !important;
+    margin: 0 0 8px !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
