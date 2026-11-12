@@ -35,7 +35,7 @@
     if (typeof retryAction === 'function') {
       const retry = document.createElement('button');
       retry.type = 'button';
-      retry.className = 'button button-secondary notice-retry';
+      retry.className = 'button secondary notice-retry';
       retry.textContent = 'Retry';
       retry.addEventListener('click', retryAction);
       notice.append(retry);
@@ -129,7 +129,7 @@
     if (kind === 'error') {
       const retry = document.createElement('button');
       retry.type = 'button';
-      retry.className = 'button button-primary';
+      retry.className = 'button primary';
       retry.textContent = 'Retry';
       retry.addEventListener('click', () => loadHistory({ initial: !state.month }));
       wrap.append(retry);
@@ -445,7 +445,7 @@
     if (retryable) {
       const retry = document.createElement('button');
       retry.type = 'button';
-      retry.className = 'button button-primary';
+      retry.className = 'button primary';
       retry.textContent = 'Retry';
       retry.addEventListener('click', () => fetchDetails(state.activeReference));
       box.append(retry);
