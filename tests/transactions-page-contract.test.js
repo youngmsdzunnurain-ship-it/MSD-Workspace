@@ -7,7 +7,7 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 
-for (const page of ['transactions/transactions.html', 'transactions/transactions-demo.html']) {
+for (const page of ['transactions/transactions.html']) {
   test(page + ' includes the complete SkyleLight dashboard metadata', () => {
     const html = read(page);
     for (const meta of [
@@ -16,16 +16,19 @@ for (const page of ['transactions/transactions.html', 'transactions/transactions
       'name="apple-mobile-web-app-capable"', 'name="apple-mobile-web-app-status-bar-style"',
       'name="apple-mobile-web-app-title"', 'rel="canonical"',
       'rel="manifest"', 'rel="apple-touch-icon"', 'rel="icon"',
-      'property="og:title"', 'property="og:description"', 'property="og:image"'
+      'property="og:title"', 'property="og:description"', 'property="og:image"',
+      'property="og:site_name"', 'name="twitter:card"', 'name="twitter:title"',
+      'name="twitter:description"', 'name="robots"'
     ]) assert.ok(html.includes(meta), page + ' missing ' + meta);
   });
 
   test(page + ' loads shared scripts in the required order at the bottom', () => {
     const html = read(page);
     const scripts = [...html.matchAll(/<script\s+src="([^"]+)"><\/script>/g)].map(match => match[1]);
-    assert.equal(scripts[0], '/scripts/device.js');
-    assert.equal(scripts[1], '/scripts/general-scripts.js');
-    assert.equal(scripts.at(-1), 'transactions.js');
+    assert.deepEqual(scripts, [
+      '/scripts/device.js', '/scripts/general-scripts.js',
+      'transactions-core.js', '/js/api.js', 'transactions.js'
+    ]);
     assert.ok(html.indexOf('</body>') > html.lastIndexOf('<script'));
   });
 
@@ -39,9 +42,7 @@ for (const page of ['transactions/transactions.html', 'transactions/transactions
 
 test('transaction frontend does not expose or generate user IDs', () => {
   const pageScript = read('transactions/transactions.js');
-  const demoScript = read('transactions/transactions-demo.js');
   assert.doesNotMatch(pageScript, /user_id|User ID/i);
-  assert.doesNotMatch(demoScript, /user_id|User ID/i);
 });
 
 test('shared stylesheet defines the approved primary and danger button tokens', () => {
@@ -56,7 +57,7 @@ test('transaction detail controls stay above the sticky navigation and the page 
   const css = read('transactions/transactions.css');
   assert.match(css, /\.details-backdrop\s*\{[^}]*z-index:\s*1100/s);
   assert.match(css, /body\s*\{[^}]*background:\s*#f4f7fc/s);
-  assert.match(css, /\.content\s*\{[^}]*background:\s*rgba\(255,\s*255,\s*255,\s*\.94\)/s);
+  assert.match(css, /\.content\s*\{[^}]*background:\s*rgba\(247,\s*249,\s*252,\s*\.62\)/s);
 });
 
 test('transaction watermark and content overlay match the Contributions workspace', () => {
@@ -78,11 +79,9 @@ test('printed transaction receipt restores the compact half-page layout and keep
 });
 
 test('receipt footer displays the complete SkyleLight copyright line', () => {
-  for (const page of ['transactions/transactions.html', 'transactions/transactions-demo.html']) {
-    const html = read(page);
-    const footer = html.match(/<footer class="receipt-footer">([\s\S]*?)<\/footer>/)?.[1] || '';
-    assert.match(footer, /SkyleLight Technology Limited © 2024 All Rights Reserved\./);
-  }
+  const html = read('transactions/transactions.html');
+  const footer = html.match(/<footer class="receipt-footer">([\s\S]*?)<\/footer>/)?.[1] || '';
+  assert.match(footer, /SkyleLight Technology Limited © 2024 All Rights Reserved\./);
 });
 
 test('transaction receipt print stylesheet targets a compact single A4 page', () => {

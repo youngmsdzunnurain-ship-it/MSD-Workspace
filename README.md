@@ -47,15 +47,15 @@ The market interface supports:
 - The Market page currently displays an Under Development placeholder.
 
 
-### Transaction monitoring
+### Transaction listing
 
-The read-only Transaction Monitoring page is available at `transactions/transactions.html`. It retrieves monthly transaction history and full details through `POST /api/transactions`; it does not create, edit, cancel or execute transactions. The API contract and supported actions are documented in the transaction implementation.
+The production Transaction Listing page is available at `transactions/transactions.html`. It is a read-only Admin Portal feature that retrieves monthly transaction history and full transaction details through `POST /api/transactions`. It supports only the documented `fetch-transactions` and `fetch-transaction-details` actions; it does not create, edit, cancel, execute or change transactions.
 
-A clearly labelled sample-only preview is available at `transactions/transactions-demo.html`. It uses fictional records from a local demo adapter and does not connect to the live backend or process payments. Keep this preview separate from the production page and remove the demo-only files from the final backend handoff after the preview has been approved.
+The page uses the shared dashboard stylesheet and scripts, the transaction-specific stylesheet and core helpers, and the shared API client. It includes responsive layout, transaction status presentation, pagination, detail reports, and a compact A4 receipt print layout with the SkyleLight copyright footer.
 
-The transaction pages load the shared `css/app.css` and the shared scripts `/scripts/device.js` then `/scripts/general-scripts.js`, followed by page-specific scripts. Dashboard-aligned metadata includes description, keywords, author, theme color, mobile-web-app tags, canonical URL, manifest, app icons and Open Graph information.
+The page includes description, keywords, author, theme color, mobile web-app, Apple touch icon, favicon, manifest, canonical, Open Graph and Twitter metadata. As an authenticated admin page, it also declares `noindex, nofollow`. Set canonical and social URL/image values to absolute production URLs once the hosting domain is confirmed.
 
-The shared stylesheet defines the approved `button primary` and `button danger` variants through `--btn-primary` and `--btn-danger`. The transaction receipt uses a compact A4 print stylesheet intended to keep the complete report on one page. Confirm the actual output in the target browser's print preview before production use.
+The frontend does not create or display user IDs. The backend remains responsible for identifying the authenticated account and enforcing access. The transaction API still receives the documented `deviceId`, which identifies the client device and is not a user ID.
 
 ### Shared interface utilities
 
@@ -71,8 +71,14 @@ HTML pages are kept directly in the project root. JavaScript files are in `js/`,
 ```text
 Web Two/
 ├── index.html
-├── market.html
 ├── contributions.html
+├── market.html
+├── transactions/
+│   ├── transactions.html
+│   ├── transactions.css
+│   ├── transactions.js
+│   ├── transactions-core.js
+│   └── README.md
 ├── css/
 │   └── app.css
 ├── js/
@@ -80,9 +86,17 @@ Web Two/
 │   ├── common.js
 │   ├── contributions.js
 │   └── market.js
+├── scripts/
+│   ├── device.js
+│   └── general-scripts.js
 ├── images/
 │   └── skylelight-logo-transparent.png
-├── tests/\n│   ├── transactions-api.test.js\n│   ├── transactions-core.test.js\n│   ├── transactions-demo.test.js\n│   └── transactions-page-contract.test.js\n└── README.md
+├── manifest.json
+├── tests/
+│   ├── transactions-api.test.js
+│   ├── transactions-core.test.js
+│   └── transactions-page-contract.test.js
+└── README.md
 ```
 
 The `images/` directory may contain additional assets. Keep asset paths consistent with their references in the HTML.
