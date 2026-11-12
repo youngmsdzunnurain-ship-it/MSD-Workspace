@@ -37,6 +37,13 @@
       throw error;
     }
 
+    if (!result || typeof result !== 'object' || Array.isArray(result)) {
+      const error = new Error('The server returned an invalid response.');
+      error.httpStatus = response.status;
+      error.code = 'INVALID_RESPONSE';
+      throw error;
+    }
+
     const status = String(result.status || '').toLowerCase();
     const applicationFailed =
       ['error', 'failed', 'failure'].includes(status) ||
@@ -44,7 +51,7 @@
       result.ok === false;
 
     const failed = options.strictSuccess
-      ? status !== 'success' || !response.ok
+      ? result.status !== 'success' || !response.ok
       : applicationFailed || (!response.ok && status !== 'pending');
 
     if (failed) {
