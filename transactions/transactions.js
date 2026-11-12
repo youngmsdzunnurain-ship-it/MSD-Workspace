@@ -362,10 +362,10 @@
     summaryGrid.className = 'receipt-summary';
     addField(summaryGrid, 'Transaction reference', transaction.reference);
     if (Core.hasDisplayValue(transaction.status)) {
-      const statusField = field('Transaction status', '');
-      const statusNode = statusBadge(transaction.status);
-      statusField.querySelector('strong').remove();
-      statusField.append(statusNode);
+      const statusField = document.createElement('div');
+      statusField.className = 'receipt-field';
+      appendText(statusField, 'span', '', 'Transaction status');
+      statusField.append(statusBadge(transaction.status));
       summaryGrid.append(statusField);
     }
     addField(summaryGrid, 'Transaction date', Core.formatDateTime(transaction.created_at));
