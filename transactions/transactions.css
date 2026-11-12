@@ -47,34 +47,6 @@ button:focus-visible, select:focus-visible {
   background: transparent;
   margin-left: 0;
 }
-.icon-button {
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  flex: 0 0 auto;
-  border: 1px solid var(--line);
-  border-radius: 11px;
-  background: #fff;
-  color: var(--brand);
-  text-decoration: none;
-}
-.icon-button:hover { background: #e8edfb; border-color: #cbd7f2; }
-.topbar-brand { display: grid; gap: 3px; }
-.topbar-brand .eyebrow { margin: 0; }
-.topbar-brand strong { color: #17202c; font-size: 15px; font-weight: 700; }
-.topbar-right { display: flex; align-items: center; gap: 10px; margin-left: auto; }
-.admin-avatar {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: #e8edfb;
-  color: #1e40af;
-  font-size: 13px;
-  font-weight: 800;
-}
 .content {
   width: min(1500px, 100%);
   flex: 1 0 auto;
