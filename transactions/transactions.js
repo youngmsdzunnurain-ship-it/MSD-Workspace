@@ -266,9 +266,15 @@
       monthSelect.value = state.month;
       monthSelect.disabled = !state.months.length;
       if (!state.transactions.length) {
-        renderState('error', error.message || 'Could not reach the server, please try again.');
+        const message = (!error.httpStatus || error.code === 'NON_JSON_RESPONSE')
+        ? 'Could not reach the server, please try again.'
+        : (error.message || 'Could not load transactions. Please try again.');
+      renderState('error', message);
       } else {
-        setNotice(error.message || 'Could not reach the server, please try again.', 'error');
+        const message = (!error.httpStatus || error.code === 'NON_JSON_RESPONSE')
+          ? 'Could not reach the server, please try again.'
+          : (error.message || 'Could not load transactions. Please try again.');
+        setNotice(message, 'error');
       }
     } finally {
       if (requestId === state.historyRequest) {
@@ -319,8 +325,8 @@
     const summaryGrid = document.createElement('div');
     summaryGrid.className = 'receipt-summary';
     addField(summaryGrid, 'Transaction reference', transaction.reference);
-    const statusField = field('Transaction status', '');
     if (Core.hasDisplayValue(transaction.status)) {
+      const statusField = field('Transaction status', '');
       const statusNode = statusBadge(transaction.status);
       statusField.querySelector('strong').remove();
       statusField.append(statusNode);
@@ -371,8 +377,9 @@
     const extra = section('Other transaction details', 'fa-circle-info');
     const extraGrid = document.createElement('div');
     extraGrid.className = 'receipt-grid';
-    addField(extraGrid, 'Fee', Core.hasDisplayValue(transaction.fee)
-      ? '₦' + new Intl.NumberFormat('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(transaction.fee))
+    const feeValue = Number(transaction.fee);
+    addField(extraGrid, 'Fee', Core.hasDisplayValue(transaction.fee) && Number.isFinite(feeValue)
+      ? '₦' + new Intl.NumberFormat('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(feeValue)
       : null);
     addField(extraGrid, 'Wallet', transaction.wallet);
     addField(extraGrid, 'Channel', transaction.channel);
@@ -385,7 +392,7 @@
     printButton.disabled = false;
   }
 
-  function showReceiptError(message) {
+  function showReceiptError(message, retryable = false) {
     receiptContent.replaceChildren();
     const box = document.createElement('div');
     box.className = 'receipt-error';
@@ -395,12 +402,14 @@
     const text = document.createElement('p');
     text.textContent = message;
     box.append(icon, text);
-    const retry = document.createElement('button');
-    retry.type = 'button';
-    retry.className = 'button button-primary';
-    retry.textContent = 'Retry';
-    retry.addEventListener('click', () => fetchDetails(state.activeReference));
-    box.append(retry);
+    if (retryable) {
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'button button-primary';
+      retry.textContent = 'Retry';
+      retry.addEventListener('click', () => fetchDetails(state.activeReference));
+      box.append(retry);
+    }
     receiptContent.append(box);
     printButton.disabled = true;
   }
@@ -443,7 +452,12 @@
         closeDetails();
         return;
       }
-      showReceiptError(error.message || 'Could not reach the server, please try again.');
+      const retryable = !error.httpStatus || error.httpStatus >= 500 ||
+        error.code === 'NON_JSON_RESPONSE';
+      const message = (!error.httpStatus || error.code === 'NON_JSON_RESPONSE')
+        ? 'Could not reach the server, please try again.'
+        : (error.message || 'Could not load this transaction report.');
+      showReceiptError(message, retryable);
     }
   }
 
