@@ -71,7 +71,7 @@ Web Two/
 │   └── market.js
 ├── images/
 │   └── skylelight-logo-transparent.png
-└── README.md
+├── tests/\n│   ├── transactions-api.test.js\n│   ├── transactions-core.test.js\n│   ├── transactions-demo.test.js\n│   └── transactions-page-contract.test.js\n└── README.md
 ```
 
 The `images/` directory may contain additional assets. Keep asset paths consistent with their references in the HTML.
@@ -235,7 +235,7 @@ node --check js/contributions.js
 node --check js/market.js
 node --check transactions/transactions-core.js
 node --check transactions/transactions.js
-node --test tests/transactions-core.test.js tests/transactions-api.test.js
+node --test tests/transactions-core.test.js tests/transactions-api.test.js tests/transactions-demo.test.js tests/transactions-page-contract.test.js
 ```
 
 A successful syntax check does not prove that the backend works or that every interface interaction is correct.
