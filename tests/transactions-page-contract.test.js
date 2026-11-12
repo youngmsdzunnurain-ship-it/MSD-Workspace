@@ -37,6 +37,13 @@ for (const page of ['transactions/transactions.html', 'transactions/transactions
   });
 }
 
+test('transaction frontend does not expose or generate user IDs', () => {
+  const pageScript = read('transactions/transactions.js');
+  const demoScript = read('transactions/transactions-demo.js');
+  assert.doesNotMatch(pageScript, /user_id|User ID/i);
+  assert.doesNotMatch(demoScript, /user_id|User ID/i);
+});
+
 test('shared stylesheet defines the approved primary and danger button tokens', () => {
   const css = read('css/app.css');
   assert.match(css, /--btn-primary:/);
