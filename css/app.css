@@ -14,6 +14,8 @@
   --accent-soft: #fbf0dc;
   --brand-light: #3ab1d3;
   --sidebar: #0d1526;
+  --btn-primary: #1e40af;
+  --btn-danger: #b42332;
 }
 
 * {
@@ -422,7 +424,9 @@ td {
   padding: 20px 34px;
   color: #858b9b;
   font-size: 11px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid #3b3f45;
+  background: #2b2d31;
+  color: #f1f2f3;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1744,9 +1748,9 @@ p { color: var(--muted-text); }
 
 .footer {
     padding: 18px 30px;
-    border-top: 1px solid #e1e6ec;
-    background: rgba(255,255,255,.8);
-    color: #596779;
+    border-top: 1px solid #3b3f45;
+    background: #2b2d31;
+    color: #f1f2f3;
     font-size: 11px;
     text-align: center;
   display: flex;
@@ -4553,4 +4557,34 @@ body[data-page="market"] .page-shell > .content.market-page {
 
 body[data-page="market"] .page-shell > .footer {
   margin-top: auto;
+}
+
+
+/* Shared SkyleLight button variants used by the transaction workspace. */
+.button.primary {
+  background: var(--btn-primary);
+  border-color: var(--btn-primary);
+  color: #fff;
+}
+.button.primary:hover:not(:disabled) {
+  background: #19378f;
+  border-color: #19378f;
+}
+.button.danger {
+  background: var(--btn-danger);
+  border-color: var(--btn-danger);
+  color: #fff;
+}
+.button.danger:hover:not(:disabled) {
+  background: #92202c;
+  border-color: #92202c;
+}
+.button.secondary {
+  background: #fff;
+  border-color: var(--line);
+  color: #4d5567;
+}
+.button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
 }
