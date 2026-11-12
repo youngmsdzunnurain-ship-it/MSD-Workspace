@@ -551,3 +551,17 @@ button:focus-visible, select:focus-visible {
   height: 17px;
   border-width: 2px;
 }
+
+/* Keep transaction details controls above the sticky dashboard navigation. */
+.details-backdrop {
+  z-index: 1100;
+}
+
+/* Match the brighter, cleaner background used by the other workspaces. */
+body {
+  background: #f4f7fc;
+}
+
+.content {
+  background: rgba(255, 255, 255, .94);
+}
