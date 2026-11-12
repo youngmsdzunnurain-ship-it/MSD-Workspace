@@ -22,7 +22,7 @@ for (const page of ['transactions/transactions.html', 'transactions/transactions
 
   test(page + ' loads shared scripts in the required order at the bottom', () => {
     const html = read(page);
-    const scripts = [...html.matchAll(/<script\\s+src="([^"]+)"><\\/script>/g)].map(match => match[1]);
+    const scripts = [...html.matchAll(/<script\s+src="([^"]+)"><\/script>/g)].map(match => match[1]);
     assert.equal(scripts[0], '/scripts/device.js');
     assert.equal(scripts[1], '/scripts/general-scripts.js');
     assert.equal(scripts.at(-1), 'transactions.js');
@@ -41,13 +41,13 @@ test('shared stylesheet defines the approved primary and danger button tokens', 
   const css = read('css/app.css');
   assert.match(css, /--btn-primary:/);
   assert.match(css, /--btn-danger:/);
-  assert.match(css, /\.button\.primary[\\s\\S]*?background:\\s*var\\(--btn-primary\\)/);
-  assert.match(css, /\.button\.danger[\\s\\S]*?background:\\s*var\\(--btn-danger\\)/);
+  assert.match(css, /\.button\.primary[\s\S]*?background:\s*var\(--btn-primary\)/);
+  assert.match(css, /\.button\.danger[\s\S]*?background:\s*var\(--btn-danger\)/);
 });
 
 test('transaction receipt print stylesheet targets a compact single A4 page', () => {
   const css = read('transactions/transactions.css');
-  assert.match(css, /@page\\s*\\{\\s*size:\\s*A4 portrait;\\s*margin:\\s*7mm/);
-  assert.match(css, /\.receipt[\\s\\S]*?page-break-inside:\\s*avoid/);
-  assert.match(css, /\.receipt-content[\\s\\S]*?padding:\\s*8px 10px/);
+  assert.match(css, /@page\s*\{\s*size:\s*A4 portrait;\s*margin:\s*7mm/);
+  assert.match(css, /\.receipt[\s\S]*?page-break-inside:\s*avoid/);
+  assert.match(css, /\.receipt-content[\s\S]*?padding:\s*8px 10px/);
 });
