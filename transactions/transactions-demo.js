@@ -49,7 +49,7 @@
       channel: index % 2 ? 'Mobile App' : 'Web',
       sender: incoming ? { name: user.name, account: '012345678' + index, bank: 'Demo Bank' } : null,
       receiver: !incoming ? { name: 'Demo Merchant', account: recipient || '0987654321', bank: 'Demo Bank' } : null,
-      user: { user_id: 'DEMO-' + String(index).padStart(3, '0'), ...user }
+      user: { ...user }
     });
   }
 
