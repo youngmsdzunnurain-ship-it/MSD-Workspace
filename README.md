@@ -14,6 +14,7 @@ SkyleLight Web Two is a browser-based frontend for the SkyleLight contributions 
 - [Contribution workflow](#contribution-workflow)
 - [Market interface](#market-interface)
 - [Shared utilities](#shared-utilities)
+- [Transaction monitoring](#transaction-monitoring)
 - [Setup and testing](#setup-and-testing)
 - [Troubleshooting](#troubleshooting)
 - [Security and deployment](#security-and-deployment)
@@ -45,6 +46,16 @@ The market interface supports:
 - Transaction status styling.
 - The Market page currently displays an Under Development placeholder.
 
+
+### Transaction monitoring
+
+The read-only Transaction Monitoring page is available at `transactions/transactions.html`. It retrieves monthly transaction history and full details through `POST /api/transactions`; it does not create, edit, cancel or execute transactions. The API contract and supported actions are documented in the transaction implementation.
+
+A clearly labelled sample-only preview is available at `transactions/transactions-demo.html`. It uses fictional records from a local demo adapter and does not connect to the live backend or process payments. Keep this preview separate from the production page and remove the demo-only files from the final backend handoff after the preview has been approved.
+
+The transaction pages load the shared `css/app.css` and the shared scripts `/scripts/device.js` then `/scripts/general-scripts.js`, followed by page-specific scripts. Dashboard-aligned metadata includes description, keywords, author, theme color, mobile-web-app tags, canonical URL, manifest, app icons and Open Graph information.
+
+The shared stylesheet defines the approved `button primary` and `button danger` variants through `--btn-primary` and `--btn-danger`. The transaction receipt uses a compact A4 print stylesheet intended to keep the complete report on one page. Confirm the actual output in the target browser's print preview before production use.
 
 ### Shared interface utilities
 
