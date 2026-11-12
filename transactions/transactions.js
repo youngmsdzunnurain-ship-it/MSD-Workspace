@@ -88,6 +88,7 @@
 
   function renderState(kind, message) {
     list.setAttribute('aria-busy', 'false');
+    list.classList.remove('is-loading');
     list.replaceChildren();
     const wrap = document.createElement('div');
     wrap.className = 'list-state ' + kind + '-state';
@@ -178,6 +179,7 @@
 
   function renderTransactions() {
     list.replaceChildren();
+    list.classList.remove('is-loading');
     list.setAttribute('aria-busy', 'false');
     $('transaction-count').textContent =
       Number(state.pagination?.total || 0).toLocaleString('en-NG') +
@@ -247,6 +249,17 @@
     list.setAttribute('aria-busy', 'true');
     if (!state.transactions.length || initial) {
       renderState('loading', 'Retrieving the latest transaction history securely.');
+    } else {
+      list.classList.add('is-loading');
+      const indicator = document.createElement('div');
+      indicator.className = 'list-refresh-indicator';
+      const spinner = document.createElement('span');
+      spinner.className = 'spinner';
+      spinner.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.textContent = 'Updating transaction history…';
+      indicator.append(spinner, label);
+      list.prepend(indicator);
     }
     clearNotice();
 
@@ -278,6 +291,8 @@
     } catch (error) {
       if (requestId !== state.historyRequest) return;
       if (handleAuthError(error)) return;
+      list.classList.remove('is-loading');
+      list.querySelector('.list-refresh-indicator')?.remove();
       monthSelect.value = state.month;
       monthSelect.disabled = !state.months.length;
       if (!state.transactions.length) {
