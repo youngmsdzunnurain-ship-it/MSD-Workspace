@@ -553,3 +553,19 @@ button:focus-visible, select:focus-visible {
 @media print {
   .notice-retry { display: none !important; }
 }
+
+.list-refresh-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  color: #526174;
+  font-size: 10px;
+  font-weight: 650;
+}
+.list-refresh-indicator .spinner {
+  width: 17px;
+  height: 17px;
+  border-width: 2px;
+}
