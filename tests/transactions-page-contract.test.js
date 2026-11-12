@@ -61,8 +61,8 @@ test('transaction watermark and content overlay match the Contributions workspac
 
 test('printed transaction receipt fills the printable A4 page and keeps the logo visible', () => {
   const css = read('transactions/transactions.css');
-  assert.match(css, /\.receipt\s*\{[^}]*min-height:\s*283mm/s);
-  assert.match(css, /\.receipt-content\s*\{[^}]*flex:\s*1/s);
+  assert.match(css, /@media print[\s\S]*?\.receipt\s*\{[^}]*min-height:\s*283mm/s);
+  assert.match(css, /@media print[\s\S]*?\.receipt-content\s*\{[^}]*flex:\s*1/s);
   assert.match(css, /\.receipt-brand img\s*\{[^}]*background:\s*#fff/s);
 });
 
