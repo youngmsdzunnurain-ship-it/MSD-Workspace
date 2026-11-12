@@ -22,18 +22,6 @@ body {
   color: var(--ink);
   background: transparent;
 }
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url("../images/skylelight-logo-transparent.png");
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: min(78vw, 1050px) auto;
-  opacity: .10;
-}
 button, select { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible, select:focus-visible {
@@ -293,7 +281,16 @@ button:focus-visible, select:focus-visible {
   background: linear-gradient(110deg, #fff 50%, #f3f6fd 100%);
 }
 .receipt-brand { display: flex; align-items: center; gap: 11px; flex: 0 0 auto; }
-.receipt-brand img { width: 47px; height: 47px; object-fit: contain; filter: brightness(1.10) contrast(1.06); }
+.receipt-brand img {
+  width: 47px;
+  height: 47px;
+  padding: 4px;
+  border: 1px solid #e8edf4;
+  border-radius: 9px;
+  background: #fff;
+  object-fit: contain;
+  filter: none;
+}
 .receipt-brand div { display: grid; gap: 3px; }
 .receipt-brand strong { color: #1e3552; font-size: 17px; font-weight: 800; }
 .receipt-brand span { color: #68778a; font-size: 10px; }
@@ -437,7 +434,10 @@ button:focus-visible, select:focus-visible {
   }
   .details-dialog { width: 100% !important; margin: 0 !important; }
   .receipt {
+    display: flex !important;
+    flex-direction: column !important;
     width: 100% !important;
+    min-height: 283mm !important;
     max-width: none !important;
     overflow: visible !important;
     border: 1px solid #dce3ed !important;
@@ -466,9 +466,15 @@ button:focus-visible, select:focus-visible {
   .receipt-heading .eyebrow { margin: 0 0 2px !important; font-size: 6px !important; }
   .receipt-heading h1 { font-size: 15px !important; }
   .receipt-heading p { margin-top: 2px !important; font-size: 7px !important; }
-  .receipt-content { padding: 8px 10px !important; }
+  .receipt-content {
+    display: flex !important;
+    flex: 1 0 auto !important;
+    flex-direction: column !important;
+    justify-content: space-around !important;
+    padding: 12px 14px !important;
+  }
   .receipt-section {
-    margin: 0 0 8px !important;
+    margin: 0 !important;
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -557,11 +563,15 @@ button:focus-visible, select:focus-visible {
   z-index: 1100;
 }
 
-/* Match the brighter, cleaner background used by the other workspaces. */
+/* Match the Contributions page watermark and translucent content surface. */
 body {
   background: #f4f7fc;
 }
 
+.page-shell::after {
+  opacity: .13;
+}
+
 .content {
-  background: rgba(255, 255, 255, .94);
+  background: rgba(247, 249, 252, .62);
 }
