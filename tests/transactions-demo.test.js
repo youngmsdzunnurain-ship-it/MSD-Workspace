@@ -32,7 +32,8 @@ test('demo details return full report fields for a selected reference', async ()
   const result = await api.getTransactionDetails('SKY-DEMO-00001');
   assert.equal(result.data.transaction.reference, 'SKY-DEMO-00001');
   assert.equal(result.data.transaction.note.startsWith('DEMO RECORD'), true);
-  assert.ok(result.data.transaction.user.user_id);
+  assert.equal(Object.hasOwn(result.data.transaction.user, 'user_id'), false);
+  assert.equal(result.data.transaction.user.name, 'Amina Yusuf');
 });
 
 test('demo details reject unknown references', async () => {
