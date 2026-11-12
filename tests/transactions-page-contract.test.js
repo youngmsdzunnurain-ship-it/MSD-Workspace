@@ -52,6 +52,20 @@ test('transaction detail controls stay above the sticky navigation and the page 
   assert.match(css, /\.content\s*\{[^}]*background:\s*rgba\(255,\s*255,\s*255,\s*\.94\)/s);
 });
 
+test('transaction watermark and content overlay match the Contributions workspace', () => {
+  const css = read('transactions/transactions.css');
+  assert.match(css, /\.page-shell::after\s*\{[^}]*opacity:\s*\.13/s);
+  assert.match(css, /\.content\s*\{[^}]*background:\s*rgba\(247,\s*249,\s*252,\s*\.62\)/s);
+  assert.doesNotMatch(css, /body::before\s*\{/);
+});
+
+test('printed transaction receipt fills the printable A4 page and keeps the logo visible', () => {
+  const css = read('transactions/transactions.css');
+  assert.match(css, /\.receipt\s*\{[^}]*min-height:\s*283mm/s);
+  assert.match(css, /\.receipt-content\s*\{[^}]*flex:\s*1/s);
+  assert.match(css, /\.receipt-brand img\s*\{[^}]*background:\s*#fff/s);
+});
+
 test('transaction receipt print stylesheet targets a compact single A4 page', () => {
   const css = read('transactions/transactions.css');
   assert.match(css, /@page\s*\{\s*size:\s*A4 portrait;\s*margin:\s*7mm/);
