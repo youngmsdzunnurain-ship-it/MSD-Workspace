@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/images/skylelight-logo-transparent.png">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage shareholder contributions and review contribution history in the SkyleLight workspace.">
+  <meta name="keywords" content="SkyleLight, shareholder contributions, contribution history, shareholder account">
+  <meta name="author" content="John Ella">
+  <meta name="theme-color" content="#E6FAFF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Contributions | SkyleLight">
+  <link rel="canonical" href="/contributions.html">
+  <title>Contributions | SkyleLight</title>
+  <link rel="icon" href="images/skylelight-logo-transparent.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css?v=20261012-contributions-blue-fix">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+
+
+
+</head>
+<body data-page="contributions" class="contributions-page">
+<div class="page-shell">
+    <header class="topbar">
+      <a class="icon-button contributions-back" href="index.html" aria-label="Back to dashboard" title="Back to dashboard"><i class="fa-solid fa-arrow-left"></i></a>
+
+      <div>
+        <span class="eyebrow">ADMIN WORKSPACE</span>
+        <strong>Contributions</strong>
+      </div>
+
+      <div class="topbar-right">
+        <span class="avatar" id="admin-avatar">A</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">SHAREHOLDER ACCOUNT</span>
+          <h1>Contributions</h1>
+          <p>Manage your shareholder contributions and view your contribution history.</p>
+        </div>
+        <button class="button button-secondary" id="refresh-contributions" type="button">
+          <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+      </div>
+
+      <div class="notice" id="contribution-notice" role="status" aria-live="polite">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Loading your contribution information…</span>
+      </div>
+
+      <section class="panel shareholder-card" aria-labelledby="shareholder-heading">
+        <div class="shareholder-photo-area">
+          <div class="shareholder-photo-wrap">
+            <img id="shareholder-photo" class="shareholder-photo"
+              alt="Shareholder profile photo" hidden>
+            <span id="shareholder-initials" class="shareholder-initials">SH</span>
+          </div>
+        </div>
+        <div class="shareholder-details">
+          <span class="eyebrow">YOUR PROFILE</span>
+          <h2 id="shareholder-heading">Shareholder</h2>
+          <p id="shareholder-role">Shareholder account</p>
+          <div class="shareholder-meta">
+            <span id="shareholder-shares">Shares: —</span>
+            <span id="shareholder-percent">Ownership: —</span>
+            <span id="shareholder-value">Share value: —</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Contribution summary">
+        <article class="stat-card">
+          <span class="stat-icon green"><i class="fa-solid fa-wallet"></i></span>
+          <span class="stat-label">Total contributed</span>
+          <strong id="total-contributions">—</strong>
+          <small>Successful contributions</small>
+
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon amber"><i class="fa-solid fa-hourglass-half"></i></span>
+          <span class="stat-label">Pending</span>
+          <strong id="pending-contributions">—</strong>
+          <small>Awaiting confirmation</small>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon purple"><i class="fa-solid fa-clock-rotate-left"></i></span>
+          <span class="stat-label">Last contribution</span>
+          <strong id="last-contribution">—</strong>
+          <small id="last-contribution-date">No recent contribution</small>
+        </article>
+      </section>
+
+
+<section class="contribution-analytics" id="contribution-analytics" aria-label="Contribution analytics">
+  <div class="analytics-heading">
+    <div>
+      <span class="eyebrow">FINANCIAL INSIGHTS</span>
+      <h2>Contribution analytics</h2>
+      <p>Understand your contribution activity over time.</p>
+    </div>
+    <span class="analytics-live-label"><span></span> Based on available records</span>
+  </div>
+  <div class="analytics-grid">
+    <article class="analytics-card trend-card">
+      <div class="analytics-card-heading">
+        <div><h3>Monthly contribution trend</h3><p>Successful contributions by month</p></div>
+        <span class="analytics-icon trend-icon"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></span>
+      </div>
+      <div id="contribution-trend-chart" class="trend-chart" role="img" aria-label="Monthly contribution bar chart">
+        <p class="chart-empty">Loading contribution history…</p>
+      </div>
+    </article>
+    <article class="analytics-card status-card">
+      <div class="analytics-card-heading">
+        <div><h3>Transaction status</h3><p>Breakdown of recorded contributions</p></div>
+        <span class="analytics-icon status-icon"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i></span>
+      </div>
+      <div id="contribution-status-chart" class="status-chart" role="img" aria-label="Contribution status donut chart">
+        <p class="chart-empty">Loading contribution history…</p>
+      </div>
+      <div id="contribution-status-legend" class="chart-legend"></div>
+    </article>
+  </div>
+</section>
+
+
+      <section class="panel contribution-form-panel" aria-labelledby="make-contribution-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="make-contribution-title">Make a contribution</h2>
+            <p>Enter the amount you wish to contribute.</p>
+          </div>
+          <span class="section-icon"><i class="fa-solid fa-hand-holding-heart"></i></span>
+        </div>
+
+        <form id="contribution-form" class="contribution-form" novalidate>
+          <label for="contribution-amount">Contribution amount (<span id="contribution-currency">NGN</span>)</label>
+          <input id="contribution-amount" name="amount" type="number"
+            min="0.01" step="0.01" inputmode="decimal"
+            placeholder="Enter amount" autocomplete="off" required>
+          <small id="amount-error" class="field-error" role="alert"></small>
+          <button class="button button-primary" id="prepare-contribution" type="submit">
+            <i class="fa-solid fa-arrow-right"></i> Continue
+          </button>
+        </form>
+
+        <div id="contribution-confirmation" class="contribution-confirmation" hidden>
+          <h3>Confirm your contribution</h3>
+          <p>Please review the details before proceeding.</p>
+          <div class="confirmation-details">
+            <span>Shareholder</span>
+            <strong id="confirm-name">—</strong>
+            <span>Amount</span>
+            <strong id="confirm-amount">—</strong>
+          </div>
+          <p class="confirmation-note">
+            Confirming submits your contribution request. It does not guarantee
+            payment completion.
+          </p>
+          <div class="confirmation-actions">
+            <button class="button button-secondary" id="cancel-confirmation" type="button">
+              Cancel
+            </button>
+            <button class="button button-primary" id="confirm-contribution" type="button">
+              Confirm contribution
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="history-title">
+        <details class="contribution-history-collapse">
+        <summary class="panel-heading history-heading">
+          <div>
+            <h2 id="history-title">Contribution history</h2>
+            <p>Review the status and details of your contributions.</p>
+          </div>
+          <div class="table-tools">
+            <input id="contribution-search" type="search"
+              placeholder="Search history…" aria-label="Search contribution history">
+            <button class="button button-secondary" id="export-contributions" type="button">
+              <i class="fa-solid fa-download"></i> Export CSV
+            </button>
+          </div>
+        </summary>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Reference</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="contribution-rows">
+              <tr>
+                <td colspan="4" class="empty-state">Loading contribution history…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel-footer" id="contribution-count">Loading history…</div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="footer">
+      SkyleLight Technologies Ltd. <span>© 2026</span>
+    </footer>
+  </div>
+
+<script src="/scripts/device.js"></script>
+<script src="/scripts/general-scripts.js"></script>
+<script src="js/api.js" defer></script>
+<script src="js/contributions.js?v=20261013-avatar-sync-check1" defer></script>
+<script src="js/common.js?v=20261013-avatar-sync-final" defer></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage Skylight system variables and configuration values.">
+  <meta name="keywords" content="Skylight, admin, system variables, configuration">
+  <meta name="author" content="John Ella">
+  <meta name="theme-color" content="#E6FAFF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="apple-touch-icon" href="../images/skylelight-logo-transparent.png">
+  <link rel="icon" href="../images/skylelight-logo-transparent.png">
+  <link rel="stylesheet" href="system-variables.css">
+  <title>System Variables | Skylight Admin</title>
+  <script src="../scripts/device.js" defer></script>
+  <script src="../js/api.js" defer></script>
+  <script src="system-variables.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <a class="back-link" href="../index.html" aria-label="Back to dashboard">← Dashboard</a>
+      <div class="heading-row">
+        <div>
+          <p class="eyebrow">SYSTEM CONFIGURATION</p>
+          <h1>System Variables</h1>
+          <p class="subtitle">Manage the values that power your platform.</p>
+        </div>
+        <button class="button primary" id="add-variable" type="button">
+          <span aria-hidden="true">＋</span> New Variable
+        </button>
+      </div>
+    </header>
+
+    <section class="panel" aria-labelledby="variables-heading">
+      <div class="panel-top">
+        <div>
+          <h2 id="variables-heading">All Variables</h2>
+          <p id="variable-count">Loading variables…</p>
+        </div>
+        <button class="button secondary" id="refresh-variables" type="button">↻ Refresh</button>
+      </div>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">S/N</th>
+              <th scope="col">Type</th>
+              <th scope="col">Value</th>
+              <th scope="col">Uses</th>
+              <th scope="col" class="actions-heading">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="variables-body">
+            <tr><td colspan="5" class="empty">Loading variables…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="variable-modal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" type="button" data-close aria-label="Close dialog">×</button>
+      <div class="modal-icon" id="modal-icon">＋</div>
+      <h2 id="modal-title">New Variable</h2>
+      <p class="modal-description" id="modal-description">Enter the variable details below.</p>
+      <form id="variable-form">
+        <label for="variable-type">Type</label>
+        <input id="variable-type" name="type" maxlength="150" required autocomplete="off"
+          placeholder="e.g. share_price">
+
+        <label for="variable-value">Value</label>
+        <input id="variable-value" name="value" maxlength="2000" required autocomplete="off"
+          placeholder="Enter a value">
+
+        <label for="variable-uses">Uses</label>
+        <input id="variable-uses" name="uses" maxlength="255" required autocomplete="off"
+          placeholder="e.g. General">
+
+        <div class="modal-actions">
+          <button class="button secondary" type="button" data-close>Cancel</button>
+          <button class="button primary" id="save-variable" type="submit">Save Variable</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="delete-modal" hidden>
+    <section class="modal confirm-modal" role="alertdialog" aria-modal="true"
+      aria-labelledby="delete-title" aria-describedby="delete-description">
+      <button class="modal-close" type="button" data-delete-close aria-label="Close dialog">×</button>
+      <div class="modal-icon danger-icon">!</div>
+      <h2 id="delete-title">Delete Variable?</h2>
+      <p id="delete-description">This action cannot be undone.</p>
+      <p class="delete-target" id="delete-target"></p>
+      <div class="modal-actions">
+        <button class="button secondary" type="button" data-delete-close>Cancel</button>
+        <button class="button danger" id="confirm-delete" type="button">Delete Variable</button>
+      </div>
+    </section>
+  </div>
+
+<footer class="footer">
+  <span>SkyleLight Technologies Ltd.</span>
+  <span>© 2026</span>
+</footer>
+
+</body>
+</html>

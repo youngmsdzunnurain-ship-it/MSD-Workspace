@@ -1,0 +1,15 @@
+{
+  "name": "SkyleLight Technologies Ltd.",
+  "short_name": "SkyleLight",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#E6FAFF",
+  "theme_color": "#E6FAFF",
+  "icons": [
+    {
+      "src": "/images/skylelight-logo-transparent.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

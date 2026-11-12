@@ -1,0 +1,11 @@
+
+# Local recovery files and historical backups
+/backups/
+*.bak
+*.bak-*
+*.backup
+*.backup-*
+*.before-*
+*.safety-*
+*.tmp
+/SystemVariables-Backend-Handoff.zip

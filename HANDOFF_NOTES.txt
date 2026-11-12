@@ -1,0 +1,27 @@
+SkyleLight Web Two — Developer Handoff
+Date: 2026-10-21
+
+PROJECT
+Frontend pages: index.html, contributions.html, market.html
+Shared styles: css/app.css
+JavaScript: js/
+Shared scripts: scripts/
+App manifest: manifest.json
+
+VERIFIED
+- JavaScript syntax checks passed previously.
+- Local HTML references passed the previous audit.
+- manifest.json is valid and references the existing logo.
+- Fabricated contribution and VTU demo data was removed.
+- README.md contains setup, API integration, security, and known-gap notes.
+
+REMAINING WORK
+- scripts/general-scripts.js is a placeholder; frontend page-access restrictions are not implemented.
+- Market is an Under Development placeholder; no Market API endpoint is configured.
+- Live API, payment, and end-to-end browser flows have not been verified.
+- Confirm the backend profile-photo URL response field.
+- js/api.js remains a shared API module.
+- A dedicated 192x192 app icon has not been generated.
+
+PACKAGING
+Backups are intentionally excluded from the handoff archive but remain in the original project.
