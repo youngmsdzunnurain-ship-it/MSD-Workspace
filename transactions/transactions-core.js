@@ -21,6 +21,7 @@
   };
 
   function formatSignedAmount(signedAmount) {
+    if (signedAmount === null || signedAmount === undefined || signedAmount === '') return '—';
     const value = Number(signedAmount);
     if (!Number.isFinite(value)) return '—';
     if (value > 0) return '+₦' + amountFormatter.format(value);
