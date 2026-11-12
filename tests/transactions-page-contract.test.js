@@ -45,6 +45,13 @@ test('shared stylesheet defines the approved primary and danger button tokens', 
   assert.match(css, /\.button\.danger[\s\S]*?background:\s*var\(--btn-danger\)/);
 });
 
+test('transaction detail controls stay above the sticky navigation and the page uses a bright workspace background', () => {
+  const css = read('transactions/transactions.css');
+  assert.match(css, /\.details-backdrop\s*\{[^}]*z-index:\s*1100/s);
+  assert.match(css, /body\s*\{[^}]*background:\s*#f4f7fc/s);
+  assert.match(css, /\.content\s*\{[^}]*background:\s*rgba\(255,\s*255,\s*255,\s*\.94\)/s);
+});
+
 test('transaction receipt print stylesheet targets a compact single A4 page', () => {
   const css = read('transactions/transactions.css');
   assert.match(css, /@page\s*\{\s*size:\s*A4 portrait;\s*margin:\s*7mm/);
