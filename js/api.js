@@ -3,10 +3,11 @@
     dashboard: '/api/admin/dashboard',
     contributions: '/api/contributions',
     systemVariables: '/api/SystemVariables',
+    transactions: '/api/transactions',
     market: null
   };
 
-  async function post(url, action, extra = {}) {
+  async function post(url, action, extra = {}, options = {}) {
     const response = await fetch(url, {
       method: 'POST',
       credentials: 'include',
@@ -28,7 +29,12 @@
     try {
       result = JSON.parse(raw);
     } catch {
-      throw new Error(`The API returned a non-JSON response (HTTP ${response.status}).`);
+      const error = new Error(
+        'The API returned a non-JSON response (HTTP ' + response.status + ').'
+      );
+      error.httpStatus = response.status;
+      error.code = 'NON_JSON_RESPONSE';
+      throw error;
     }
 
     const status = String(result.status || '').toLowerCase();
@@ -37,11 +43,19 @@
       result.success === false ||
       result.ok === false;
 
-    if (applicationFailed || (!response.ok && status !== 'pending')) {
-      throw new Error(
+    const failed = options.strictSuccess
+      ? status !== 'success' || !response.ok
+      : applicationFailed || (!response.ok && status !== 'pending');
+
+    if (failed) {
+      const error = new Error(
         result.message || result.error ||
-        `Request failed (HTTP ${response.status}).`
+        ('Request failed (HTTP ' + response.status + ').')
       );
+      error.httpStatus = response.status;
+      error.code = result.error || '';
+      error.response = result;
+      throw error;
     }
 
     return result;
@@ -85,10 +99,32 @@
       return post(API.systemVariables, 'delete-variable', { id });
     },
 
+    fetchTransactions(options = {}) {
+      const extra = window.SkyleLightTransactionCore
+        ? window.SkyleLightTransactionCore.historyOptions(options)
+        : (options.initial ? {} : {
+          month: options.month,
+          page: options.page || 1,
+          perPage: options.perPage || 20
+        });
+
+      return post(API.transactions, 'fetch-transactions', extra, {
+        strictSuccess: true
+      });
+    },
+
+    getTransactionDetails(reference) {
+      return post(API.transactions, 'fetch-transaction-details', {
+        reference
+      }, {
+        strictSuccess: true
+      });
+    },
+
     getRecords(section) {
       const endpoint = API[section];
       if (!endpoint) {
-        throw new Error(`${section} API endpoint has not been confirmed.`);
+        throw new Error(section + ' API endpoint has not been confirmed.');
       }
       if (section === 'contributions') {
         return this.getContributionData();
