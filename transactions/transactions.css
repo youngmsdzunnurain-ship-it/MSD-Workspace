@@ -532,3 +532,24 @@ button:focus-visible, select:focus-visible {
   .receipt-section { break-inside: avoid; }
   .receipt-field { break-inside: avoid; }
 }
+
+
+.notice-retry {
+  min-height: 32px;
+  margin-left: 12px;
+  padding: 6px 11px;
+  font-size: 10px;
+}
+.transaction-recipient {
+  color: #315fbd;
+  font-size: 10px;
+  font-weight: 700;
+}
+@media (max-width: 680px) {
+  .notice-retry {
+    margin: 10px 0 0;
+  }
+}
+@media print {
+  .notice-retry { display: none !important; }
+}
