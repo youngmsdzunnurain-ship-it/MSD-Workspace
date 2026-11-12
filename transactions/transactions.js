@@ -404,7 +404,6 @@
       const owner = section('Account owner', 'fa-user-shield');
       const ownerGrid = document.createElement('div');
       ownerGrid.className = 'receipt-grid';
-      addField(ownerGrid, 'User ID', account.user_id);
       addField(ownerGrid, 'Name', account.name);
       addField(ownerGrid, 'Phone', account.phone);
       addField(ownerGrid, 'Email', account.email);
