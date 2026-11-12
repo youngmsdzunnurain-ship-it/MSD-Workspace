@@ -3,6 +3,8 @@
 
   const $ = id => document.getElementById(id);
   const Core = window.SkyleLightTransactionCore;
+  // Keep this aligned with the Admin Portal's deployed login route.
+  const LOGIN_URL = '/login.html';
   const state = {
     month: '',
     page: 1,
@@ -62,7 +64,7 @@
       message.includes('device signed out');
 
     if (isLogin) {
-      window.location.assign('/login.html');
+      window.location.assign(LOGIN_URL);
       return true;
     }
 
