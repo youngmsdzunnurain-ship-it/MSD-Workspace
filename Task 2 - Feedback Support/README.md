@@ -8,7 +8,7 @@ This is the Wave 2 Feedback & Support feature folder. It reuses the existing Web
 - Responsive summary, filters, mobile record cards, details dialog and Trustpilot placeholder state.
 - Dedicated API client for the documented `POST /api/feedback` contract.
 - Device ID is sent as required; user/admin IDs are never requested or displayed.
-- Node built-in tests for request headers, action payloads, identifiers, authentication handoff and API error handling.
+- Node built-in API and UI regression tests for request headers, action payloads, identifiers, authentication handoff, error handling and shared Web Two design.
 - Authenticated-page metadata, including `noindex,nofollow`.
 
 ## Local preview
@@ -32,7 +32,7 @@ The page reuses the existing `css/app.css` and `images/skylelight-logo-transpare
 From this folder:
 
 ```bash
-node --test tests/feedback-support-api.test.js
+node --test tests/*.test.js
 ```
 
 ## Remaining integration dependencies
