@@ -25,18 +25,6 @@ Open the live-integration preview route:
 http://127.0.0.1:8081/Task%202%20-%20Feedback%20Support/
 ```
 
-### Demo preview (sample records; no backend required)
-
-For a fully populated visual and interaction demo, open:
-
-```
-http://127.0.0.1:8081/Task%202%20-%20Feedback%20Support/?demo=1
-```
-
-Demo mode displays clearly labelled sample feedback and support tickets, supports searching/filtering, opens record details, and allows temporary status/response edits in memory. **It does not call the live API and does not save or change real customer records.** Refresh the page to reset demo changes. Remove `?demo=1` to return to the normal API-connected page.
-
-The page reuses the existing `css/app.css` and `images/skylelight-logo-transparent.png` from the workspace root. Starting PHP inside the Task 2 folder blocks those parent-level shared assets.
-
 ## Test
 
 From this folder:
@@ -66,15 +54,6 @@ The API client uses the existing Admin Dashboard sign-in helper when available a
 
 The Trustpilot section remains in the interface, but live scores, stars and review counts are not displayed until an approved integration is configured. The current italic placeholder reads: *Reviews for SkyleLight will show here when configured*.
 
-## Demo ZIP packaging
+## Delivery package
 
-From the MSD-Workspace repository root, create a portable demo ZIP that includes the Task 2 folder and the two shared design assets it depends on:
-
-```bash
-zip -r SkyleLight-Task-2-Feedback-Support-Demo.zip \
-  "Task 2 - Feedback Support" \
-  css/app.css \
-  images/skylelight-logo-transparent.png
-```
-
-Keep the folder structure intact when extracting. Start PHP from the extracted package root with `php -S 127.0.0.1:8081`, then open the demo URL above. The ZIP contains sample demo data and source code only; it does not contain production customer records or API credentials.
+The submission archive contains only the Task 2 Feedback & Support implementation and the shared Web Two stylesheet and SkyleLight logo required to render it. The README and development tests are kept in the repository for maintainers and are not part of the submission ZIP.
