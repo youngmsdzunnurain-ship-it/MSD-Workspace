@@ -29,6 +29,13 @@ test('uses the established dark Web Two footer and exact copyright wording', () 
   assert.match(html, /SkyleLight Technology Limited © 2024 All Rights Reserved\./);
 });
 
+test('matches the Task 1 topbar avatar colours and prevents the mobile search icon overlapping its text', () => {
+  assert.match(css, /\.topbar-right \.avatar[\\s\\S]*?background:\\s*#e0f2fe/);
+  assert.match(css, /\.topbar-right \.avatar[\\s\\S]*?color:\\s*#075985/);
+  assert.match(css, /\.filters \.search-field input[\\s\\S]*?padding-left:\\s*42px/);
+  assert.match(css, /\.search-field i[\\s\\S]*?pointer-events:\\s*none/);
+});
+
 test('keeps the Trustpilot section honest until integration is configured', () => {
   assert.match(html, /Reviews for SkyleLight will show here when configured/);
   assert.doesNotMatch(html, /TrustScore\s*<strong>\s*4\./);
