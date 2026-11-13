@@ -60,7 +60,8 @@
         throw error;
       }
 
-      if (!response.ok || result?.success === false || String(result?.status || '').toLowerCase() === 'error') {
+      const apiStatus = String(result?.status || '').toLowerCase();
+      if (!response.ok || result?.success === false || ['error', 'failed'].includes(apiStatus)) {
         const message = response.status >= 500
           ? 'The service is temporarily unavailable. Please try again.'
           : (result?.message || 'We could not complete that request. Please try again.');
