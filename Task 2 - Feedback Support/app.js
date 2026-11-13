@@ -3,8 +3,8 @@
   const api = window.FeedbackSupportAPI.createClient();
   const $ = id => document.getElementById(id);
   const state = {
-    feedback: { page:1, limit:10, search:'', category:'', status:'', dateFrom:'', dateTo:'', rows:[], pagination:{} },
-    tickets: { page:1, limit:10, search:'', category:'', status:'', dateFrom:'', dateTo:'', rows:[], pagination:{} },
+    feedback: { page:1, limit:20, search:'', category:'', status:'', dateFrom:'', dateTo:'', rows:[], pagination:{} },
+    tickets: { page:1, limit:20, search:'', category:'', status:'', dateFrom:'', dateTo:'', rows:[], pagination:{} },
     feedbackSummary:null, ticketSummary:null, activeRecord:null
   };
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -99,8 +99,18 @@
         record.has_response ? 'Answered' : 'Awaiting response',
         escapeHTML(record.created_at || '—')
       ];
-      cells.forEach(html=>{const td=document.createElement('td');td.innerHTML=html;tr.append(td);});
-      const actionCell=document.createElement('td'), button=document.createElement('button');
+      const labels=isFeedback
+        ? ['Customer','Subject / feedback','Category','Status','Date']
+        : ['Ticket','Customer / subject','Category','Status','Response','Date'];
+      cells.forEach((html,index)=>{
+        const td=document.createElement('td');
+        td.dataset.label=labels[index];
+        td.innerHTML=html;
+        tr.append(td);
+      });
+      const actionCell=document.createElement('td');
+      actionCell.dataset.label='Action';
+      const button=document.createElement('button');
       button.type='button';button.className='text-action';button.textContent='View details';
       button.addEventListener('click',()=>openDetails(type,record));actionCell.append(button);tr.append(actionCell);root.append(tr);
     });
@@ -214,14 +224,26 @@
       if(type==='tickets' && ['Resolved','Closed'].includes(next) && !(responseInput?.value.trim() || detail.response?.text?.trim())) {
         notice('A response is required before resolving or closing this ticket.','error');return;
       }
-      if(next==='Closed' && previous!=='Closed' || previous==='Closed' && next!=='Closed') {
-        if(!window.confirm(previous==='Closed'?'Reopen this closed record?':'Close this record?'))return;
-      } else if(type==='tickets' && next!==previous && !window.confirm('Change ticket status to '+next+'?'))return;
-      else if(type==='feedback' && next!==previous && !window.confirm('Change feedback status to '+next+'?'))return;
+      if(type==='feedback' && previous==='Closed' && next!=='Closed') {
+        if(!window.confirm('Reopen this closed feedback record?'))return;
+      } else if(type==='tickets' && next!==previous) {
+        const prompt=previous==='Closed' ? 'Reopen this closed ticket and change its status to '+next+'?' : 'Change ticket status to '+next+'?';
+        if(!window.confirm(prompt))return;
+      }
       save.disabled=select.disabled=true;if(responseInput)responseInput.disabled=true;
       try {
-        if(type==='feedback') await api.feedback.updateStatus(state.activeRecord.id,next);
-        else await api.tickets.update(state.activeRecord.id,next,responseInput?.value);
+        if(type==='feedback') {
+          await api.feedback.updateStatus(state.activeRecord.id,next);
+        } else {
+          const savedResponse=detail.response?.text || '';
+          const editedResponse=responseInput?.value;
+          const responseChanged=responseInput && editedResponse!==savedResponse;
+          await api.tickets.update(
+            state.activeRecord.id,
+            next,
+            responseChanged ? editedResponse : undefined
+          );
+        }
         notice('Changes saved successfully.','success');
         $('detail-dialog').close();await Promise.all([loadList(type),loadSummary(type)]);
       } catch(error) { notice(error.message,'error');save.disabled=select.disabled=false;if(responseInput)responseInput.disabled=false; }
