@@ -12,6 +12,7 @@
   const statusClass = value => String(value || '').toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
   const notice = (message, kind='info') => {
     const node = $('page-notice');
+    node.hidden = false;
     node.className = 'notice' + (kind === 'error' ? ' error' : kind === 'success' ? ' success' : '');
     node.replaceChildren();
     const icon = document.createElement('i');
@@ -131,10 +132,12 @@
       renderChips(type==='feedback'?'feedback-statuses':'ticket-statuses',
         type==='feedback'?state.feedbackSummary?.options?.statuses:state.ticketSummary?.options?.statuses,
         type==='feedback'?state.feedbackSummary?.summary?.by_status:state.ticketSummary?.summary?.by_status,type);
+      return true;
     } catch(error) {
       root.replaceChildren(); const tr=document.createElement('tr'),td=document.createElement('td');
       td.colSpan=type==='feedback'?6:7;td.className='empty-state';td.textContent=error.message;tr.append(td);root.append(tr);
       notice(error.message,'error');
+      return false;
     }
   }
 
@@ -158,7 +161,8 @@
       const result=type==='feedback'?await api.feedback.summary():await api.tickets.summary();
       if(type==='feedback') state.feedbackSummary=result; else state.ticketSummary=result;
       renderSummary(type,result);
-    } catch(error) { notice(error.message,'error'); }
+      return true;
+    } catch(error) { notice(error.message,'error'); return false; }
   }
 
   function addDetail(label,value) {
@@ -269,6 +273,11 @@
     else {document.getElementById('tickets-heading').scrollIntoView({behavior:'smooth'});applyStatus('tickets',type==='open'?'Open':'');}
   }));
   bindFilters('feedback');bindFilters('tickets');
-  async function refresh(){notice('Refreshing feedback and support records…');await Promise.all([loadSummary('feedback'),loadSummary('tickets')]);await Promise.all([loadList('feedback'),loadList('tickets')]);}
+  async function refresh(){
+    notice('Connecting to the feedback service…');
+    const summaries = await Promise.all([loadSummary('feedback'),loadSummary('tickets')]);
+    const lists = await Promise.all([loadList('feedback'),loadList('tickets')]);
+    if (summaries.every(Boolean) && lists.every(Boolean)) $('page-notice').hidden = true;
+  }
   refresh();
 })();
