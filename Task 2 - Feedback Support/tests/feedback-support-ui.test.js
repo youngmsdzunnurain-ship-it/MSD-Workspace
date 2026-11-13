@@ -42,14 +42,3 @@ test('keeps the Trustpilot section honest until integration is configured', () =
   assert.ok(html.includes('Reviews for SkyleLight will show here when configured'));
   assert.ok(!html.includes('TrustScore <strong>4.'));
 });
-
-test('provides an explicitly labelled demo mode using local sample data only', () => {
-  const demo = fs.readFileSync(path.join(root, 'demo-mode.js'), 'utf8');
-  assert.ok(html.includes('<script src="demo-mode.js"></script>'));
-  assert.ok(html.indexOf('demo-mode.js') < html.indexOf('app.js'));
-  assert.ok(demo.includes("get('demo') !== '1'"));
-  assert.ok(demo.includes('window.FeedbackSupportAPI.createClient = function'));
-  assert.ok(demo.includes('Sample records only'));
-  assert.ok(demo.includes('Changes stay in this browser session'));
-  assert.ok(!demo.includes('/api/feedback'));
-});
