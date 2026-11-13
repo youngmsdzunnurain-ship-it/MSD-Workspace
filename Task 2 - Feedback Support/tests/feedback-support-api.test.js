@@ -76,3 +76,25 @@ test('surfaces backend error codes and messages', async () => {
     error.code === 'RESPONSE_REQUIRED' && error.message === 'A response is required.'
   );
 });
+
+test('recognizes backend error codes returned as a string in error', async () => {
+  const { client } = setup({
+    ok: false, status: 422,
+    json: async () => ({ success: false, error: 'RESPONSE_REQUIRED', message: 'A response is required.' })
+  });
+  await assert.rejects(client.tickets.update('SL-TKT-204', 'Closed'), error =>
+    error.code === 'RESPONSE_REQUIRED' && error.message === 'A response is required.'
+  );
+});
+
+test('uses a generic retry message for server errors', async () => {
+  const { client } = setup({
+    ok: false, status: 500,
+    json: async () => ({ success: false, code: 'INTERNAL_ERROR', message: 'SQL details must not be exposed.' })
+  });
+  await assert.rejects(client.feedback.summary(), error =>
+    error.status === 500 &&
+    error.code === 'INTERNAL_ERROR' &&
+    error.message === 'The service is temporarily unavailable. Please try again.'
+  );
+});
