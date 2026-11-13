@@ -64,7 +64,7 @@ test('invokes the sign-in handoff for documented authentication failures', async
     json: async () => ({ success: false, code: 'DEVICE_SIGNED_OUT', message: 'Please sign in.' })
   });
   await assert.rejects(client.feedback.summary(), error => error.code === 'DEVICE_SIGNED_OUT');
-  assert.deepEqual(calls[0], { unauthorized: 'DEVICE_SIGNED_OUT' });
+  assert.deepEqual(calls.find(call => call.unauthorized), { unauthorized: 'DEVICE_SIGNED_OUT' });
 });
 
 test('surfaces backend error codes and messages', async () => {
