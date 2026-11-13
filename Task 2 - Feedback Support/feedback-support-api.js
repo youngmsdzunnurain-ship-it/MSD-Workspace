@@ -19,10 +19,9 @@
     const onUnauthorized = options.onUnauthorized || (() => {
       if (typeof globalThis.SkyleLightAuth?.redirectToSignIn === 'function') {
         globalThis.SkyleLightAuth.redirectToSignIn();
-      } else {
-        globalThis.dispatchEvent?.(new CustomEvent('skylelight:auth-required', {
-          detail: { reason: 'Feedback service requires an authenticated admin session.' }
-        }));
+      } else if (typeof window !== 'undefined') {
+        // Match the existing Admin Dashboard's authenticated-page redirect.
+        window.location.href = '/admin-login';
       }
     });
 
@@ -49,7 +48,8 @@
         throw error;
       }
 
-      const code = result?.code || result?.error?.code || null;
+      const code = result?.code ||
+        (typeof result?.error === 'string' ? result.error : result?.error?.code) || null;
       if (response.status === 401 && AUTH_CODES.has(code)) {
         onUnauthorized(code);
         const error = new Error(result?.message || 'Your session has expired. Please sign in again.');
@@ -59,7 +59,10 @@
       }
 
       if (!response.ok || result?.success === false || String(result?.status || '').toLowerCase() === 'error') {
-        const error = new Error(result?.message || 'We could not complete that request. Please try again.');
+        const message = response.status >= 500
+          ? 'The service is temporarily unavailable. Please try again.'
+          : (result?.message || 'We could not complete that request. Please try again.');
+        const error = new Error(message);
         error.code = code || 'REQUEST_FAILED';
         error.status = response.status;
         throw error;
