@@ -108,3 +108,42 @@
   position: relative;
   z-index: 1;
 }
+
+
+/* On narrow screens, render each record as a readable stacked card instead of
+   forcing the desktop table to scroll horizontally. */
+@media (max-width: 640px) {
+  .data-panel .table-wrap { overflow:visible; padding:0 12px 12px; }
+  .data-panel table { width:100%; min-width:0; border-collapse:separate; border-spacing:0 9px; }
+  .data-panel thead { display:none; }
+  .data-panel tbody tr {
+    display:block;
+    overflow:hidden;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+    box-shadow:0 2px 8px rgba(16,24,40,.04);
+  }
+  .data-panel tbody td {
+    display:grid;
+    grid-template-columns:minmax(92px, .38fr) minmax(0, 1fr);
+    align-items:start;
+    gap:10px;
+    padding:10px 12px;
+    border-bottom:1px solid #edf0f4;
+    overflow-wrap:anywhere;
+  }
+  .data-panel tbody td:last-child { border-bottom:0; }
+  .data-panel tbody td::before {
+    content:attr(data-label);
+    color:var(--muted);
+    font-size:10px;
+    font-weight:650;
+  }
+  .data-panel tbody td.empty-state {
+    display:block;
+    padding:24px 12px!important;
+  }
+  .data-panel tbody td.empty-state::before { content:none; }
+  .data-panel .cell-primary,.data-panel .cell-secondary { max-width:none; }
+}
