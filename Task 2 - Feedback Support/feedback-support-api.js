@@ -42,8 +42,10 @@
       try {
         result = await response.json();
       } catch {
-        const error = new Error('The feedback service returned an invalid response. Please try again.');
-        error.code = 'INVALID_JSON';
+        const error = response.status >= 500
+          ? new Error('The service is temporarily unavailable. Please try again.')
+          : new Error('The feedback service returned an invalid response. Please try again.');
+        error.code = response.status >= 500 ? 'SERVER_ERROR' : 'INVALID_JSON';
         error.status = response.status;
         throw error;
       }
