@@ -65,3 +65,16 @@ The API client uses the existing Admin Dashboard sign-in helper when available a
 ## Trustpilot display decision
 
 The Trustpilot section remains in the interface, but live scores, stars and review counts are not displayed until an approved integration is configured. The current italic placeholder reads: *Reviews for SkyleLight will show here when configured*.
+
+## Demo ZIP packaging
+
+From the MSD-Workspace repository root, create a portable demo ZIP that includes the Task 2 folder and the two shared design assets it depends on:
+
+```bash
+zip -r SkyleLight-Task-2-Feedback-Support-Demo.zip \
+  "Task 2 - Feedback Support" \
+  css/app.css \
+  images/skylelight-logo-transparent.png
+```
+
+Keep the folder structure intact when extracting. Start PHP from the extracted package root with `php -S 127.0.0.1:8081`, then open the demo URL above. The ZIP contains sample demo data and source code only; it does not contain production customer records or API credentials.
