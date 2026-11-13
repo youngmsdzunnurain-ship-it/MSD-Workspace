@@ -56,4 +56,4 @@ The Trustpilot section remains in the interface, but live scores, stars and revi
 
 ## Delivery package
 
-The submission archive contains only the Task 2 Feedback & Support implementation and the shared Web Two stylesheet and SkyleLight logo required to render it. The README and development tests are kept in the repository for maintainers and are not part of the submission ZIP.
+The final submission ZIP must include this README together with the Task 2 Feedback & Support application files and the shared Web Two stylesheet and SkyleLight logo required to render the page. Keep the README in the ZIP so the recipient has the project overview, setup instructions, test command and integration notes. Exclude development-only test files and all preview/demo-only code or sample data from the submission archive. Do not include Task 1 or unrelated workspace files.
