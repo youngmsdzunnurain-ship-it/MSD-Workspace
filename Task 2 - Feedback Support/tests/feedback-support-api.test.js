@@ -98,3 +98,16 @@ test('uses a generic retry message for server errors', async () => {
     error.message === 'The service is temporarily unavailable. Please try again.'
   );
 });
+
+
+test('keeps invalid server-error responses generic and retryable', async () => {
+  const { client } = setup({
+    ok: false, status: 500,
+    json: async () => { throw new Error('Unexpected token from HTML error page'); }
+  });
+  await assert.rejects(client.feedback.summary(), error =>
+    error.status === 500 &&
+    error.code === 'SERVER_ERROR' &&
+    error.message === 'The service is temporarily unavailable. Please try again.'
+  );
+});
