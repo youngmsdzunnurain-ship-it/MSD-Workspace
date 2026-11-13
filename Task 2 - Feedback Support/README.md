@@ -19,11 +19,21 @@ From the MSD-Workspace repository root (the folder containing `css/`, `images/` 
 php -S 127.0.0.1:8081
 ```
 
-Open:
+Open the live-integration preview route:
 
 ```
 http://127.0.0.1:8081/Task%202%20-%20Feedback%20Support/
 ```
+
+### Demo preview (sample records; no backend required)
+
+For a fully populated visual and interaction demo, open:
+
+```
+http://127.0.0.1:8081/Task%202%20-%20Feedback%20Support/?demo=1
+```
+
+Demo mode displays clearly labelled sample feedback and support tickets, supports searching/filtering, opens record details, and allows temporary status/response edits in memory. **It does not call the live API and does not save or change real customer records.** Refresh the page to reset demo changes. Remove `?demo=1` to return to the normal API-connected page.
 
 The page reuses the existing `css/app.css` and `images/skylelight-logo-transparent.png` from the workspace root. Starting PHP inside the Task 2 folder blocks those parent-level shared assets.
 
