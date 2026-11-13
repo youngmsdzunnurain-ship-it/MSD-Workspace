@@ -1,8 +1,8 @@
 # SkyleLight — Task 2: Feedback & Support
 
-This is a standalone Wave 2 feature folder. It does not modify or depend on the Task 1 Transaction Listing implementation.
+This is the Wave 2 Feedback & Support feature folder. It reuses the existing Web Two shared design assets (read-only); it does not modify the Task 1 Transaction Listing implementation.
 
-## Included in this first build
+## Included
 
 - Feedback and support-ticket workspace shell using the existing Web Two shared dashboard stylesheet.
 - Responsive summary, filters, mobile record cards, details dialog and Trustpilot placeholder state.
@@ -13,19 +13,19 @@ This is a standalone Wave 2 feature folder. It does not modify or depend on the 
 
 ## Local preview
 
-From the Web Two repository root, run:
+From the MSD-Workspace repository root (the folder containing `css/`, `images/` and `Task 2 - Feedback Support/`), run:
 
 ```bash
-php -S 127.0.0.1:8080
+php -S 127.0.0.1:8081
 ```
 
 Open:
 
 ```
-http://127.0.0.1:8080/Task%202%20-%20Feedback%20Support/
+http://127.0.0.1:8081/Task%202%20-%20Feedback%20Support/
 ```
 
-The page requires the existing `scripts/device.js` and `images/skylelight-logo-transparent.png` assets from the workspace root.
+The page reuses the existing `css/app.css` and `images/skylelight-logo-transparent.png` from the workspace root. Starting PHP inside the Task 2 folder blocks those parent-level shared assets.
 
 ## Test
 
@@ -35,11 +35,11 @@ From this folder:
 node --test tests/feedback-support-api.test.js
 ```
 
-## Pending external integration details
+## Remaining integration dependencies
 
-1. Admin Dashboard repository/source and its exact sign-in redirect convention.
-2. Trustpilot business profile URL and an approved Trustpilot API/widget integration. No ratings or review content are fabricated.
-3. Live backend environment/session to verify the supplied endpoint contract end to end.
+1. The Admin Dashboard repository must add its Feedback card link to this page's clean route. That repository is separate from this feature branch and must be updated through its authorized source; it has not been changed here.
+2. Trustpilot reviews remain a deliberate placeholder until the business profile and an approved integration/subscription are available. No ratings or review content are fabricated.
+3. The live backend environment/session is required for end-to-end verification of the supplied endpoint contract. The local static PHP preview does not provide `/api/feedback`.
 
 The API client uses the existing Admin Dashboard sign-in helper when available and otherwise redirects to the established `/admin-login` route for the documented authentication error codes.
 
