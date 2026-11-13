@@ -183,3 +183,223 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .detail-grid { grid-template-columns:1fr; }
   .dialog-header,.dialog-content { padding:16px; }
 }
+
+
+/* ==========================================================
+   WEB TWO SHARED DESIGN — MATCH THE EXISTING CONTRIBUTIONS UI
+   Source: MSD-Workspace/task-1 css/app.css + transactions.css
+   Do not introduce a separate visual system on this page.
+   ========================================================== */
+:root {
+  --ink: #19293b;
+  --muted: #596779;
+  --line: #e1e6ec;
+  --brand: #19293b;
+  --brand-dark: #1a3491;
+  --accent: #3ab1d3;
+  --gold: #b8790f;
+  --page: #f4f7fc;
+  --panel-border: #e1e6ec;
+  font-family: Poppins, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html {
+  min-height: 100%;
+  background: #f4f7fc;
+}
+
+body.feedback-support-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  color: #17202c;
+  background: #f4f7fc;
+  font-family: Poppins, Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Exact shared Web Two watermark: existing SkyleLight logo, centered. */
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  margin-left: 0;
+  background: transparent;
+}
+
+.page-shell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("../images/skylelight-logo-transparent.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: min(78vw, 1050px) auto;
+  opacity: .13;
+}
+
+.page-shell > * {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar {
+  min-height: 68px;
+  height: auto;
+  flex: 0 0 auto;
+  padding: 12px 30px;
+  background: linear-gradient(100deg, rgba(255,255,255,.92) 55%, #e8edfb 130%);
+  border-bottom: 1px solid #e3e8ee;
+  box-shadow: 0 2px 12px rgba(25,41,59,.035);
+}
+
+.topbar strong {
+  display: block;
+  color: #17202c;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.eyebrow {
+  display: block;
+  margin: 0 0 4px;
+  color: #526174;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.content {
+  width: min(1500px, 100%);
+  max-width: 1500px;
+  flex: 1 0 auto;
+  margin: 0 auto;
+  padding: 30px;
+  background: rgba(247, 249, 252, .62);
+}
+
+.page-heading {
+  margin: 0 0 28px;
+  padding: 0 0 22px;
+  border-bottom: 1px solid #e0e6ed;
+}
+
+.page-heading h1 {
+  margin: 0 0 7px;
+  color: #17202c;
+  font-size: clamp(24px, 2.4vw, 31px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.7px;
+}
+
+.page-heading p,
+.panel-heading p {
+  color: #596779;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.panel,
+.stat-card,
+.trustpilot-panel {
+  border: 1px solid #e1e6ec;
+  border-radius: 13px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 5px 20px rgba(25,41,59,.045);
+}
+
+.panel {
+  margin-bottom: 25px;
+}
+
+.panel-heading {
+  border-bottom-color: #edf0f4;
+}
+
+.button-primary,
+.detail-actions .button-primary {
+  background: #19293b;
+  border-color: #19293b;
+  color: #fff;
+}
+
+.button-primary:hover,
+.detail-actions .button-primary:hover {
+  background: #3ab1d3;
+  border-color: #3ab1d3;
+  color: #fff;
+}
+
+.button-outline {
+  border-color: #d5dee8;
+  color: #19293b;
+}
+
+.button-outline:hover,
+.icon-button:hover,
+.text-action:hover {
+  border-color: #3ab1d3;
+}
+
+.filters input:focus,
+.filters select:focus,
+.detail-actions select:focus,
+.detail-actions textarea:focus {
+  border-color: #3ab1d3;
+  outline: 3px solid rgba(58,177,211,.14);
+}
+
+.stat-card::after {
+  background: linear-gradient(90deg, #19293b, #3ab1d3);
+}
+
+.stat-icon.purple {
+  color: #19293b;
+  background: #e8edfb;
+}
+
+.stat-icon.green {
+  color: #16804a;
+  background: #e5f8ed;
+}
+
+.stat-icon.amber {
+  color: #946615;
+  background: #fff3dc;
+}
+
+.trustpilot-mark {
+  background: #159b72;
+}
+
+.footer {
+  min-height: 58px;
+  padding: 20px 34px;
+  border-top: 1px solid #3b3f45;
+  background: #2b2d31;
+  color: #f1f2f3;
+  font-size: 11px;
+  line-height: 1.6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .content { padding: 26px 20px; }
+}
+
+@media (max-width: 640px) {
+  .topbar { min-height: 66px; padding: 12px 15px; }
+  .content { padding: 21px 14px 25px; }
+  .footer { padding: 17px 14px; }
+}
+
+/* Keep the watermark behind the translucent content, never over controls. */
