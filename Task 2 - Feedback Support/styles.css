@@ -403,3 +403,63 @@ body.feedback-support-page {
 }
 
 /* Keep the watermark behind the translucent content, never over controls. */
+
+
+/* ===== Final brand alignment and mobile search spacing ===== */
+/* Keep the topbar avatar identical to the established Task 1 avatar. */
+.topbar-right .avatar {
+  background: #e0f2fe;
+  color: #075985;
+  border: 0;
+  box-shadow: none;
+}
+
+/* Use the established SkyleLight text palette consistently. */
+body.feedback-support-page {
+  color: #17202c;
+}
+
+.feedback-support-page h1,
+.feedback-support-page h2,
+.feedback-support-page h3,
+.feedback-support-page strong,
+.feedback-support-page b {
+  color: #17202c;
+}
+
+.feedback-support-page p,
+.feedback-support-page small,
+.feedback-support-page label,
+.feedback-support-page td,
+.feedback-support-page th {
+  color: #596779;
+}
+
+/* Reserve a clear icon gutter so the magnifier never touches the first letter. */
+.filters .search-field {
+  min-width: 0;
+}
+
+.search-field i {
+  left: 14px;
+  pointer-events: none;
+}
+
+.filters .search-field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding-left: 42px;
+}
+
+@media (max-width: 640px) {
+  .filters .search-field {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .filters .search-field input {
+    padding-left: 42px;
+  }
+}
