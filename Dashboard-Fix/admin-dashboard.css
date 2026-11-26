@@ -245,6 +245,9 @@ button { font-family: inherit; }
   flex-direction: column;
   padding: 18px 12px;
   position: fixed;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   left: 0;
   top: 0;
   bottom: 0;
@@ -260,6 +263,7 @@ button { font-family: inherit; }
 
 .sidebar__brand {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   gap: 10px;
   padding: 6px 10px 20px;
@@ -301,9 +305,13 @@ button { font-family: inherit; }
 
 .sidebar__nav {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 2px;
-  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .sidebar__link {
@@ -348,6 +356,7 @@ button { font-family: inherit; }
 }
 
 .sidebar__footer {
+  flex: 0 0 auto;
   border-top: 1px solid var(--sidebar-border);
   padding-top: 10px;
   margin-top: 10px;
