@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="SkyleLight Technologies Ltd administration dashboard for platform administrators.">
+  <meta name="keywords" content="SkyleLight, Technologies, Ltd, Admin Dashboard, System Reports, System Utilities, Management Facilities">
+  <meta name="author" content="John Ella">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ 
+ <link rel="manifest" href="/manifest.json"> 
+  <link rel="apple-touch-icon" href="images/skylelight-192.png">
+  <meta name="theme-color" content="#E6FAFF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="SkyleLight Admin">
+
+  <title>SkyleLight Admin Dashboard</title>
+
+  <link rel="canonical" href="/dashboard">
+  <link rel="stylesheet" href="styles/skylelight-styles.css">
+  <link rel="stylesheet" href="styles/admin-dashboard.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Applies the saved theme before first paint, to avoid a light/dark flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sl-theme");
+        var theme = saved === "dark" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+ 
+ <style>
+ @media (max-width:800px){
+     
+      .app-header__logo {
+  position: relative;
+  right: 10%;
+     
+ }
+     
+   .app-header__title {
+    position: relative;
+  right: 15%; 
+  overflow: visible;
+   }
+ }
+
+[data-action-id] {
+    cursor: pointer;
+}
+ 
+ </style>
+</head>
+<body>
+
+  <!-- Background watermark (decorative, non-interactive) -->
+  <div class="watermark" aria-hidden="true">
+    <div class="watermark__mark">
+      <img src="/images/skylelight-logo-transparent.png" alt="">
+    </div>
+  </div>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="shell">
+
+    <!-- ============================ SIDEBAR ============================ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img class="sidebar__logo" src="/images/skylelight-logo-transparent.png" alt="">
+        <span class="sidebar__wordmark"><span class="wordmark__skyle">Skyle</span><span class="wordmark__light">Light</span></span>
+        <button class="sidebar__close" id="sidebarCloseBtn" type="button" aria-label="Close navigation">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar__nav" aria-label="Dashboard sections">
+        <a class="sidebar__link is-active" href="/" data-nav-target="overview" aria-current="true">
+          <i class="fa-solid fa-house" aria-hidden="true"></i> Home
+        </a>
+        <a class="sidebar__link" href="#admin-details" data-nav-target="admin-details">
+          <i class="fa-solid fa-user" aria-hidden="true"></i> Profile
+        </a>
+        <a class="sidebar__link" href="#reports" data-nav-target="reports">
+          <i class="fa-solid fa-chart-line" aria-hidden="true"></i> Reports
+        </a>
+        <a class="sidebar__link" href="#utilities" data-nav-target="utilities">
+          <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true"></i> Contribution
+        </a>
+        <a class="sidebar__link" href="#utilities" data-nav-target="utilities">
+          <i class="fa-solid fa-shop" aria-hidden="true"></i> Market
+        </a>
+        <a class="sidebar__link" href="#utilities" data-nav-target="utilities">
+          <i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Shares
+        </a>
+        <a class="sidebar__link" href="#management" data-nav-target="management">
+          <i class="fa-solid fa-users-gear" aria-hidden="true"></i> Management
+        </a>
+        <a class="sidebar__link" href="/about">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i> About
+        </a>
+        <a class="sidebar__link" href="/privacy-policy">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Privacy Policy
+        </a>
+        <a class="sidebar__link" href="/terms">
+          <i class="fa-solid fa-file-contract" aria-hidden="true"></i> Terms and Conditions
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <button class="sidebar__link sidebar__link--muted" type="button" id="signOutBtn"  onclick="openLogoutPopup()">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+
+    <div class="app-column">
+
+      <!-- ============================ HEADER ============================ -->
+      <header class="app-header">
+        <div class="app-header__left">
+          <button class="icon-btn sidebar-toggle" id="sidebarToggleBtn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          </button>
+          <img class="app-header__logo" src="/images/skylelight-logo-transparent.png" alt="">
+          <div class="app-header__title">
+            <span class="app-header__brand"><span class="wordmark__skyle">Skyle</span><span class="wordmark__light">Light</span></span>
+            <span class="app-header__divider" aria-hidden="true">/</span>
+            <span class="app-header__page">Administration</span>
+          </div>
+        </div>
+
+        <div class="app-header__right">
+          <button class="icon-btn" id="themeToggleBtn" type="button" aria-label="Switch to dark mode">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+
+          <button class="icon-btn" id="notificationBtn" type="button" aria-label="Notifications" aria-haspopup="true">
+            <i class="fa-solid fa-bell" aria-hidden="true"></i>
+            <span class="icon-btn__badge" id="notificationBadge" hidden>0</span>
+          </button>
+
+          <div class="admin-menu">
+            <button class="admin-menu__trigger" id="adminMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="adminMenu">
+              <span class="avatar" id="adminAvatar" aria-hidden="true">—</span>
+              <span class="admin-menu__info">
+                <span class="admin-menu__name" id="adminNameLabel">Loading…</span>
+                <span class="admin-menu__role" id="adminRoleLabel">&nbsp;</span>
+              </span>
+              <i class="fa-solid fa-chevron-down admin-menu__chevron" aria-hidden="true"></i>
+            </button>
+
+          </div>
+        </div>
+      </header>
+      
+       <div class="admin-menu__panel" id="adminMenu" role="menu" hidden>
+              <button class="admin-menu__item" type="button" role="menuitem" onclick="openProfile()">
+                <i class="fa-solid fa-id-badge" aria-hidden="true"></i> View profile
+              </button>
+              <button class="admin-menu__item" type="button" role="menuitem" onclick="openSettings()">
+                <i class="fa-solid fa-gear" aria-hidden="true"></i> Account settings
+              </button>
+              <hr class="admin-menu__separator">
+              <button class="admin-menu__item admin-menu__item--danger" type="button" role="menuitem"  onclick="openLogoutPopup()">
+                <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sign out
+              </button>
+            </div>
+
+
+
+      <!-- ============================ MAIN ============================ -->
+      <main id="main-content" class="app-main">
+
+        <!-- Page intro + system status -->
+        <section class="page-intro" id="overview">
+          <div class="page-intro__text">
+            <h1>Administration Dashboard</h1>
+            <p id="welcomeMessage">Manage and monitor the SkyleLight platform from your administration dashboard.</p>
+          </div>
+
+          <div class="system-status" id="systemStatus" data-state="loading">
+            <span class="system-status__dot" aria-hidden="true"></span>
+            <span class="system-status__value" id="systemStatusValue">Checking…</span>
+          </div>
+        </section>
+
+        <!-- Global error banner (hidden unless the API call fails) -->
+        <section class="error-banner" id="errorBanner" hidden>
+          <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>
+          <div class="error-banner__text">
+            <strong>Unable to load dashboard data.</strong>
+            <span>Please check your connection and try again.</span>
+          </div>
+          <button class="btn btn--secondary" id="retryBtn" type="button">
+            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Retry
+          </button>
+        </section>
+
+        <!-- ADMIN DETAILS -->
+        <section class="panel" id="admin-details" aria-labelledby="adminDetailsHeading">
+          <div class="panel__header">
+            <h2 id="adminDetailsHeading">Admin details</h2>
+          </div>
+          <div id="adminDetailsBody">
+            <div class="identity-skeleton">
+              <div class="skeleton-circle"></div>
+              <div class="skeleton-lines">
+                <div class="skeleton-line skeleton-line--wide"></div>
+                <div class="skeleton-line skeleton-line--narrow"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SYSTEM ADMINISTRATION -->
+        <section class="panel" aria-labelledby="systemAdminHeading">
+          <div class="panel__header">
+            <h2 id="systemAdminHeading">System administration</h2>
+          </div>
+
+          <!-- System Reports -->
+          <div class="subsection" id="reports">
+            <h3 class="subsection__title"><span class="subsection__icon subsection__icon--primary"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span> System reports</h3>
+            <div class="row-list" id="reportsGrid">
+              <div class="skeleton-rows">
+                <div class="skeleton-listrow"></div>
+                <div class="skeleton-listrow"></div>
+                <div class="skeleton-listrow"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- System Utilities -->
+          <div class="subsection" id="utilities">
+            <h3 class="subsection__title"><span class="subsection__icon subsection__icon--accent"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span> System utilities</h3>
+            <div class="row-list" id="utilitiesGrid">
+              <div class="skeleton-rows">
+                <div class="skeleton-listrow"></div>
+                <div class="skeleton-listrow"></div>
+                <div class="skeleton-listrow"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Management Facilities -->
+          <div class="subsection" id="management">
+            <h3 class="subsection__title"><span class="subsection__icon subsection__icon--violet"><i class="fa-solid fa-users-gear" aria-hidden="true"></i></span> Management facilities</h3>
+            <div class="row-list" id="managementGrid">
+              <div class="skeleton-rows">
+                <div class="skeleton-listrow"></div>
+                <div class="skeleton-listrow"></div>
+                <div class="skeleton-listrow"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Footer -->
+      <footer class="app-footer">
+        SkyleLight Technologies Limited &copy; 2026, All Rights Reserved.
+      </footer>
+
+    </div>
+  </div>
+
+  
+<!-- Logout Popup -->
+<div id="logoutModal" class="logout-modal">
+    <div class="logout-overlay"></div>
+
+    <div class="logout-popup">
+        <div class="logout-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                <path d="M10.09 15.59L14.67 11L10.09 6.41"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"/>
+                <path d="M14.67 11H3"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+                <path d="M21 19V5C21 3.9 20.1 3 19 3H12"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <h3>Logout?</h3>
+
+        <p id="logout-warning">
+            Are you sure you want to logout from your admin account?
+        </p>
+
+        <div class="logout-actions">
+            <button type="button" id="cancelLogout" class="logout-cancel">
+                Cancel
+            </button>
+
+            <button type="button" id="confirmLogout" class="logout-confirm">
+                <span id="logoutText">Logout</span>
+                <span id="logoutLoader" class="logout-loader"></span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- pwa-install-card -->
+ <div id="pwa-install-card">
+    <h3>SkyleLight Admin Web App</h3>
+    <p>
+        Install SkyleLight Admin web app for quicker access from your home screen.
+    </p>
+
+    <div class="pwa-install-actions">
+        <button
+            type="button"
+            id="pwa-cancel-button"
+            class="pwa-install-btn">
+            Cancel
+        </button>
+
+        <button
+            type="button"
+            id="pwa-install-button"
+            class="pwa-install-btn">
+            Install App
+        </button>
+    </div>
+</div>
+
+
+
+       
+<script src="/scripts/pwa-installation.js"></script>    
+<script src="/scripts/device.js"></script>
+<script src="/scripts/logout.js"></script> 
+  <script src="scripts/admin-dashboard.js?v=12"></script>
+  
+<script>
+    
+  function openSettings(){
+        
+    window.location.href = "/settings";    
+        
+    }
+    
+    function openProfile(){
+        
+   window.location.href = "/profile";    
+    }
+
+function addLinks() {
+
+    const linkURLs = {
+        contribution: '/contributions',
+        market: '/market',
+        shares: '/shares',
+        add_admins: '/invite-admin',
+        feedback: '/feedback',
+        security: '/security',
+        transactions: '/transactions'
+    };
+
+    document.addEventListener('click', function (event) {
+
+        const button = event.target.closest('[data-action-id]');
+
+        if (!button) {
+            return;
+        }
+
+        const actionId = button.dataset.actionId;
+        const url = linkURLs[actionId];
+
+        if (url) {
+            window.location.href = url;
+        }
+
+    });
+}
+
+addLinks();
+
+</script>
+</body>
+</html>
