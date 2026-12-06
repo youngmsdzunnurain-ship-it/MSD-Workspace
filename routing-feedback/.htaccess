@@ -1,0 +1,101 @@
+# =========================================
+# SKYLELIGHT TECH LTD - APACHE CONFIGURATION
+# =========================================
+
+RewriteEngine On
+
+
+# =========================================
+# 1. ERROR PAGES
+# =========================================
+
+ErrorDocument 403 /403.shtml
+ErrorDocument 404 /404.shtml
+
+
+# ============================================================
+# 2. STATIC ASSET CACHING
+# ============================================================
+#
+# Two rules, so files are cached AND still update easily:
+#
+#  - /css/app.css          -> the browser may keep it, but re-checks
+#                             with the server every time (a tiny 304
+#                             reply if nothing changed). Edits show
+#                             up immediately.
+#
+#  - /css/app.css?v=12345  -> cached for 1 year. The ?v= value changes
+#                             whenever the file changes (see asset()
+#                             helper), so the browser fetches the new
+#                             file automatically.
+#
+# skylelight-sw.js is never cached so service worker updates are always found.
+#
+
+<IfModule mod_headers.c>
+
+    <FilesMatch "\.(css|js|jpg|jpeg|png|webp|gif|svg|ico|woff|woff2|ttf|otf)$">
+
+        Header always set Cache-Control "public, max-age=0, must-revalidate"
+        Header always set Cache-Control "public, max-age=31536000, immutable" env=ASSET_VERSIONED
+
+    </FilesMatch>
+
+
+    # Service worker: must ALWAYS be checked for updates (keep AFTER the block above)
+    <Files "skylelight-sw.js">
+
+        Header always unset Cache-Control
+        Header always unset Expires
+        Header always unset Pragma
+
+        Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header always set Pragma "no-cache"
+        Header always set Expires "0"
+
+    </Files>
+
+</IfModule>
+
+
+# ============================================================
+# 3. DISABLE MULTIVIEWS
+# ============================================================
+
+Options -MultiViews
+
+
+# ============================================================
+# 4. BLOCK DIRECT PHP REQUESTS
+# ============================================================
+
+RewriteCond %{THE_REQUEST} \s/+[^\s?]*\.php(?:[?\s]|$) [NC]
+RewriteRule ^ - [F,L]
+
+
+# ============================================================
+# 5. ALLOW REAL STATIC FILES
+# ============================================================
+
+# Real file requested with ?v=... -> mark it as versioned (long cache, see section 2)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{QUERY_STRING} (^|&)v=[^&]+
+RewriteRule ^ - [E=ASSET_VERSIONED:1,L]
+
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+
+# ============================================================
+# 6. ALLOW REAL DIRECTORIES
+# ============================================================
+
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+
+# ============================================================
+# 7. SINGLE APPLICATION ROUTER
+# ============================================================
+
+RewriteRule ^ index.php [L,QSA]
