@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read-only historical deletion records and audit trails for SkyleLight administrators.">
+  <meta name="theme-color" content="#E6FAFF">
+  <link rel="icon" href="../images/skylelight-logo-transparent.png" type="image/png">
+  <link rel="stylesheet" href="../Dashboard-Fix/admin-dashboard.css">
+  <link rel="stylesheet" href="deleted-accounts.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Deleted Accounts | SkyleLight Admin</title>
+</head>
+<body data-page="deleted-accounts">
+  <div class="watermark" aria-hidden="true"><div class="watermark__mark"><img src="../images/skylelight-logo-transparent.png" alt=""></div></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__brand">
+        <img class="sidebar__logo" src="../images/skylelight-logo-transparent.png" alt="">
+        <span class="sidebar__wordmark"><span class="wordmark__skyle">Skyle</span><span class="wordmark__light">Light</span></span>
+        <button class="sidebar__close" id="sidebarClose" type="button" aria-label="Close navigation"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <nav class="sidebar__nav" aria-label="Admin navigation">
+        <a class="sidebar__link" href="../Dashboard-Fix/dashboard.html"><i class="fa-solid fa-house"></i> Home</a>
+        <a class="sidebar__link" href="../contributions.html"><i class="fa-solid fa-hand-holding-dollar"></i> Contribution</a>
+        <a class="sidebar__link" href="../market.html"><i class="fa-solid fa-shop"></i> Market</a>
+        <a class="sidebar__link" href="../system-variables/system-variables.html"><i class="fa-solid fa-sliders"></i> System Variables</a>
+        <a class="sidebar__link is-active" href="index.html" aria-current="page"><i class="fa-solid fa-box-archive"></i> Deleted Accounts</a>
+      </nav>
+      <div class="sidebar__footer"><a class="sidebar__link sidebar__link--muted" href="../Dashboard-Fix/dashboard.html"><i class="fa-solid fa-arrow-left"></i> Back to dashboard</a></div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+    <div class="app-column">
+      <header class="app-header">
+        <div class="app-header__left">
+          <button class="icon-btn sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+          <img class="app-header__logo" src="../images/skylelight-logo-transparent.png" alt="">
+          <div class="app-header__title">
+            <span class="app-header__brand"><span class="wordmark__skyle">Skyle</span><span class="wordmark__light">Light</span></span>
+            <span class="app-header__divider">/</span>
+            <span class="app-header__page">Deleted Accounts</span>
+          </div>
+        </div>
+        <div class="app-header__right">
+          <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch theme"><i class="fa-solid fa-moon"></i></button>
+          <span class="avatar" id="adminAvatar" aria-label="Administrator">A</span>
+        </div>
+      </header>
+
+      <main class="app-main deleted-main" id="main-content">
+        <section class="page-intro deleted-intro">
+          <div class="page-intro__text">
+            <span class="eyebrow"><i class="fa-solid fa-shield-halved"></i> GOVERNANCE &amp; COMPLIANCE</span>
+            <h1>Deleted Accounts</h1>
+            <p>Historical deletion records and immutable audit trails. These records are read-only and cannot be restored.</p>
+          </div>
+          <div class="intro-actions">
+            <span class="read-only-pill"><i class="fa-solid fa-lock"></i> Read-only archive</span>
+            <button class="button button-secondary" id="refreshRecords" type="button"><i class="fa-solid fa-rotate"></i> Refresh</button>
+          </div>
+        </section>
+
+        <section class="archive-overview" aria-label="Deletion archive overview">
+          <article class="overview-card">
+            <span class="overview-icon customer"><i class="fa-solid fa-users"></i></span>
+            <div><span class="overview-label">Deleted customers</span><strong id="customerTotal">—</strong><small>Historical customer records</small></div>
+          </article>
+          <article class="overview-card">
+            <span class="overview-icon admin"><i class="fa-solid fa-user-shield"></i></span>
+            <div><span class="overview-label">Deleted administrators</span><strong id="adminTotal">—</strong><small>Historical admin records</small></div>
+          </article>
+          <article class="overview-card">
+            <span class="overview-icon audit"><i class="fa-solid fa-clipboard-check"></i></span>
+            <div><span class="overview-label">Archive integrity</span><strong class="integrity-value">Historical</strong><small>Source: deletion audit records</small></div>
+          </article>
+        </section>
+
+        <section class="archive-panel" aria-labelledby="archiveHeading">
+          <div class="archive-heading">
+            <div><span class="section-kicker">PERMANENT DELETION REGISTER</span><h2 id="archiveHeading">Account deletion records</h2><p>Choose an account category to review its historical deletion cases.</p></div>
+            <span class="source-indicator"><i class="fa-solid fa-database"></i> Historical sources</span>
+          </div>
+
+          <div class="account-tabs" role="tablist" aria-label="Deleted account categories">
+            <button class="account-tab is-active" id="customerTab" role="tab" aria-selected="true" aria-controls="customerPanel" data-type="customer" type="button">
+              <span class="tab-icon"><i class="fa-solid fa-users"></i></span><span><strong>Deleted Customer Accounts</strong><small>Customer deletion history</small></span><span class="tab-count" id="customerTabCount">—</span>
+            </button>
+            <button class="account-tab" id="adminTab" role="tab" aria-selected="false" aria-controls="adminPanel" data-type="admin" type="button">
+              <span class="tab-icon"><i class="fa-solid fa-user-shield"></i></span><span><strong>Deleted Admin Accounts</strong><small>Administrator deletion history</small></span><span class="tab-count" id="adminTabCount">—</span>
+            </button>
+          </div>
+
+          <div class="panel-toolbar">
+            <div class="search-control"><i class="fa-solid fa-magnifying-glass"></i><input id="recordSearch" type="search" placeholder="Search reference, name, email or reason…" autocomplete="off" aria-label="Search deletion records"></div>
+            <label class="filter-control"><span class="sr-only">Filter by final status</span><i class="fa-solid fa-filter"></i><select id="statusFilter"><option value="">All final statuses</option><option value="completed">Completed</option><option value="pending">Pending</option><option value="failed">Failed</option><option value="unknown">Not supplied</option></select></label>
+          </div>
+
+          <div class="notice" id="listNotice" role="status" aria-live="polite" hidden></div>
+          <div class="table-scroll" id="customerPanel" role="tabpanel" aria-labelledby="customerTab">
+            <table class="records-table customer-table">
+              <thead><tr><th scope="col">User reference</th><th scope="col">Deletion date</th><th scope="col">Final status</th><th scope="col">Settlement outcome</th><th scope="col" class="action-col">Audit report</th></tr></thead>
+              <tbody id="customerRows"><tr><td colspan="5"><div class="table-state"><span class="spinner"></span><strong>Loading customer deletion records</strong><small>Connecting to the historical customer-deletion source…</small></div></td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-scroll" id="adminPanel" role="tabpanel" aria-labelledby="adminTab" hidden>
+            <table class="records-table admin-table">
+              <thead><tr><th scope="col">Administrator</th><th scope="col">Deletion reason</th><th scope="col">Request date</th><th scope="col">Shares at request</th><th scope="col">Final shareholding</th><th scope="col">Share clearance</th><th scope="col">Certificate revocation</th><th scope="col">Deletion date</th><th scope="col" class="action-col">Audit report</th></tr></thead>
+              <tbody id="adminRows"><tr><td colspan="9"><div class="table-state"><span class="spinner"></span><strong>Loading administrator deletion records</strong><small>Connecting to the historical administrator-deletion source…</small></div></td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-footer"><span id="resultSummary">Loading archive…</span><div class="pagination" id="pagination" aria-label="Record pages"></div></div>
+        </section>
+        <p class="archive-footnote"><i class="fa-solid fa-circle-info"></i> Permanently deleted accounts are displayed from their historical deletion records. This archive does not query active customer or administrator account tables.</p>
+      </main>
+      <footer class="app-footer">SkyleLight Technologies Limited &copy; 2026, All Rights Reserved.</footer>
+    </div>
+  </div>
+  <script src="../scripts/device.js"></script>
+  <script src="deleted-accounts.js"></script>
+</body>
+</html>
