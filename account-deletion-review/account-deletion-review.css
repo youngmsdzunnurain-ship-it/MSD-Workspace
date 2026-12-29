@@ -136,3 +136,59 @@ body>* { position:relative; z-index:1; }
 @media (max-width:720px) { .sidebar { transform:translateX(-100%); } .sidebar.is-open { transform:translateX(0); } .sidebar__close { display:inline-flex; } .app-column { margin-left:0; } }
 @media (max-width:640px) { .review-main { padding:22px 12px 30px; } .review-intro { align-items:flex-start; flex-direction:column; } .review-overview { grid-template-columns:1fr; gap:9px; } .review-overview .overview-card:last-child { grid-column:auto; } .overview-card { padding:13px 14px; } .review-panel-heading { align-items:flex-start; flex-direction:column; padding:17px 15px 14px; } .review-toolbar { flex-direction:column; padding:0 15px 14px; } .filter-control { min-width:0; } .records-table { min-width:760px; } .records-table th:first-child,.records-table td:first-child { padding-left:15px; } .records-table th:last-child,.records-table td:last-child { padding-right:15px; } .table-footer { align-items:flex-start; flex-direction:column; padding:12px 15px; } .detail-grid { grid-template-columns:1fr; padding:0 12px 14px; } .template-card,.consent-instructions { margin-left:14px; margin-right:14px; } .workflow-actions,.upload-panel { margin-left:14px; margin-right:14px; } .workflow-actions { padding-left:0; padding-right:0; } .document-history { padding-left:14px; padding-right:14px; } .history-item { align-items:flex-start; flex-direction:column; } .settle-action-panel { align-items:stretch; flex-direction:column; padding:16px; } .settle-action-panel .button { width:100%; } .persistent-notice { padding:12px; } .notice { margin-left:14px; margin-right:14px; } .detail-actions { align-items:flex-start; flex-direction:column; } .secret-modal { padding:21px 17px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+
+
+/* Final readability, contrast and touch-target refinements. Keep the shared SkyleLight shell. */
+body { background:#f5f8fa; color:#202b3a; }
+body::before { opacity:.045; }
+.review-main { background:rgba(245,248,250,.78); }
+.review-intro .eyebrow,.section-kicker { font-size:.74rem; }
+.review-intro p { font-size:.9rem; color:#536174; }
+.permission-pill,.source-indicator { font-size:.78rem; color:#435166; }
+.button { min-height:44px; font-size:.84rem; }
+.button-small { min-height:38px; font-size:.76rem; }
+.overview-label { font-size:.8rem; color:#536174; }
+.overview-card strong { font-size:1.45rem; }
+.overview-card small { font-size:.73rem; color:#647187; }
+.review-panel-heading h2 { font-size:1.12rem; }
+.review-panel-heading p { font-size:.84rem; color:#536174; }
+.search-control,.filter-control { min-height:46px; }
+.search-control input,.filter-control select { font-size:.84rem; }
+.records-table th { font-size:.72rem; color:#465468; }
+.records-table td { font-size:.82rem; line-height:1.5; }
+.status-badge { font-size:.73rem; }
+.table-footer { font-size:.78rem; }
+.pagination button { min-width:36px; min-height:36px; font-size:.76rem; }
+.notice { font-size:.84rem; }
+.review-footnote { font-size:.8rem; }
+.back-to-list { font-size:.84rem; }
+.detail-item span { font-size:.72rem; color:#536174; }
+.detail-item strong { font-size:.86rem; }
+.template-copy strong { font-size:.86rem; }
+.template-copy span,.template-copy a,.consent-instructions p,.consent-instructions strong,
+.action-hint,.upload-selection,.file-drop span,.file-drop strong,
+.history-meta strong,.history-meta span,.settle-action-panel p { font-size:.78rem; }
+.secret-modal p,.secret-modal label { font-size:.82rem; }
+.secret-modal input { min-height:46px; font-size:.9rem; }
+.button:focus-visible,.pagination button:focus-visible,
+.search-control:focus-within,.filter-control:focus-within,
+.secret-modal input:focus-visible,.file-drop:focus-within {
+  outline:3px solid rgba(34,104,158,.35);
+  outline-offset:2px;
+}
+@media (max-width:720px) {
+  .app-column { margin-left:0; }
+  .review-main { padding:20px 14px 32px; }
+  .review-intro h1 { font-size:clamp(1.55rem,6vw,1.9rem); line-height:1.2; }
+  .review-panel-heading { padding:18px 16px 15px; }
+  .review-toolbar { padding:0 16px 15px; }
+  .records-table { min-width:780px; }
+  .persistent-notice { margin-bottom:16px; }
+  .app-footer { padding:14px 12px; font-size:.72rem; line-height:1.5; }
+}
+@media (max-width:380px) {
+  .review-main { padding-left:11px; padding-right:11px; }
+  .intro-actions,.detail-actions,.workflow-actions,.upload-actions { gap:8px; }
+  .button { width:100%; }
+  .permission-pill,.source-indicator { white-space:normal; }
+}
