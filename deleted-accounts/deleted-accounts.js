@@ -334,6 +334,20 @@
     ]}
   ];
 
+  function redactSensitiveObject(value, allowed) {
+    if (allowed || value === null || value === undefined) return value;
+    if (Array.isArray(value)) return value.map((item) => redactSensitiveObject(item, false));
+    if (typeof value !== 'object') return value;
+    const result = {};
+    Object.entries(value).forEach(([key, child]) => {
+      const normalized = key.toLowerCase().replace(/[\\s-]+/g, '_');
+      if (/^(email|email_address|admin_email)$/.test(normalized)) result[key] = maskEmail(child);
+      else if (/(phone|mobile|telephone)/.test(normalized)) result[key] = maskPhone(child);
+      else if (/(account_number|bank_account|bvn|nin|national_id|card_number|secret|token|password)/.test(normalized)) result[key] = 'Restricted by viewing permissions';
+      else result[key] = redactSensitiveObject(child, false);
+    });
+    return result;
+  }
   function displayValue(value, fieldLabel, kind, allowed) {
     if (value === null || value === undefined || value === '') return 'Not supplied in audit snapshot';
     if (kind === 'email' || /email/i.test(fieldLabel)) return escapeHTML(protectedValue(value, 'email', allowed));
@@ -341,10 +355,10 @@
     if (kind === 'sensitive') return escapeHTML(protectedValue(value, 'sensitive', allowed));
     if (Array.isArray(value)) {
       if (!value.length) return 'No recorded entries';
-      return '<ul class="audit-value-list">' + value.map((item) => '<li>' + escapeHTML(typeof item === 'object' ? JSON.stringify(item) : item) + '</li>').join('') + '</ul>';
+      return '<ul class="audit-value-list">' + value.map((item) => '<li>' + escapeHTML(typeof item === 'object' ? JSON.stringify(redactSensitiveObject(item, allowed)) : item) + '</li>').join('') + '</ul>';
     }
     if (typeof value === 'object') {
-      return '<pre class="audit-json">' + escapeHTML(JSON.stringify(value, null, 2)) + '</pre>';
+      return '<pre class="audit-json">' + escapeHTML(JSON.stringify(redactSensitiveObject(value, allowed), null, 2)) + '</pre>';
     }
     if (/(timestamp|date| at$)/i.test(fieldLabel)) return escapeHTML(formatDate(value, true));
     if (/balance|amount|payment/i.test(fieldLabel) && typeof value === 'number') return escapeHTML(formatMoney(value));
