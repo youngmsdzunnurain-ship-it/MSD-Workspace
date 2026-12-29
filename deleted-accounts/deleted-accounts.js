@@ -5,13 +5,6 @@
   const params = new URLSearchParams(window.location.search);
   const isReportPage = document.body.dataset.page === 'deletion-audit-report';
   const PAGE_SIZE = 10;
-  const ENDPOINTS = Object.freeze({
-    customers: '/api/admin/deleted-accounts/customers',
-    admins: '/api/admin/deleted-accounts/admins',
-    customerReport: (id) => '/api/admin/deleted-accounts/customers/' + encodeURIComponent(id),
-    adminReport: (id) => '/api/admin/deleted-accounts/admins/' + encodeURIComponent(id)
-  });
-
   const state = {
     type: 'customer',
     records: { customer: [], admin: [] },
@@ -88,20 +81,17 @@
     return text(value);
   };
 
-  async function requestJSON(url) {
-    const headers = { Accept: 'application/json', 'X-Client': 'web' };
-    if (window.Device && typeof window.Device.getId === 'function') headers['X-Device-Id'] = window.Device.getId();
-    const response = await fetch(url, { method: 'GET', credentials: 'include', headers, cache: 'no-store' });
-    const raw = await response.text();
-    let payload;
-    try { payload = raw ? JSON.parse(raw) : {}; }
-    catch (_) { throw new Error('The server returned a non-JSON response (HTTP ' + response.status + ').'); }
-    const status = String(payload?.status || '').toLowerCase();
-    if (!response.ok || payload?.success === false || payload?.ok === false || ['error', 'failed', 'failure'].includes(status)) {
-      if (response.status === 401 || response.status === 403) throw new Error('You are not authorised to view these deletion audit records.');
-      throw new Error(payload?.message || payload?.error || 'The request failed (HTTP ' + response.status + ').');
+  async function requestRecords(type) {
+    if (!window.SkyleLightAPI?.getDeletedAccountRecords) {
+      throw new Error('The shared SkyleLight API client is unavailable.');
     }
-    return payload;
+    return window.SkyleLightAPI.getDeletedAccountRecords(type, 1, 1000);
+  }
+  async function requestAudit(type, id) {
+    if (!window.SkyleLightAPI?.getDeletedAccountAudit) {
+      throw new Error('The shared SkyleLight API client is unavailable.');
+    }
+    return window.SkyleLightAPI.getDeletedAccountAudit(type, id);
   }
 
   function extractRecords(payload) {
@@ -232,7 +222,7 @@
     setRowsLoading(type);
     if ($('listNotice')) $('listNotice').hidden = true;
     try {
-      const payload = await requestJSON(type === 'customer' ? ENDPOINTS.customers : ENDPOINTS.admins);
+      const payload = await requestRecords(type);
       state.records[type] = extractRecords(payload);
       state.loaded[type] = true;
       state.page = 1;
@@ -429,8 +419,7 @@
       return;
     }
     try {
-      const url = type === 'customer' ? ENDPOINTS.customerReport(id) : ENDPOINTS.adminReport(id);
-      const payload = await requestJSON(url);
+      const payload = await requestAudit(type, id);
       const record = payload?.record || payload?.data?.record || payload?.data || payload?.audit || payload;
       if (!record || typeof record !== 'object' || Array.isArray(record)) throw new Error('The API response did not contain an audit snapshot.');
       if (payload?.permissions && !record.permissions) record.permissions = payload.permissions;
