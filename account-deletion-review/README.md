@@ -1,6 +1,6 @@
 # SkyleLight — Account Deletion Review, Consent Management & CFO Settlement (Frontend)
 
-This frontend workspace provides the privacy-review and CFO settlement screens requested for SkyleLight. It is built in the existing MSD-Workspace HTML/CSS/vanilla-JavaScript stack and reuses the shared admin shell.
+This frontend workspace provides the privacy-review and CFO settlement screens requested for SkyleLight. It is built in the existing MSD-Workspace HTML/CSS/vanilla-JavaScript stack and reuses the shared admin shell. The request register, first-review page and CFO settlement page are included, along with responsive navigation, accessible states, page metadata and shared API-client methods.
 
 ## Pages
 
@@ -85,7 +85,7 @@ Run the focused Node built-in test:
 node --test tests/account-deletion-review.test.cjs
 ```
 
-The tests cover sensitive-value masking, backend-only settlement eligibility, explicit account-freeze confirmation, payment-state labels and supported consent document types.
+The tests cover sensitive-value masking, backend-only settlement eligibility, explicit account-freeze confirmation, payment-state labels, supported consent document types, watermark and responsive sidebar parity, reviewer-facing copy, private-page metadata, CSS validity, API-client coverage, and safe document-history/upload retry handling.
 
 ## Integration status
 
