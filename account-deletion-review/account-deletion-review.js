@@ -225,7 +225,7 @@
         show('uploadNotice',result.message || 'Backend response received. Upload status: '+uploadState+'. Check document history before retrying.','');
       }
     } catch(error) { show('uploadNotice','Upload not confirmed: '+error.message+' You can retry; the same idempotency key will be reused.','error'); }
-    finally { button.disabled=!has('can_upload_consent_document'); }
+    finally { button.disabled=!has('can_upload_consent_document') || !$('consentFile').files?.length; }
   }
 
   function renderFields(rows) {
@@ -250,7 +250,7 @@
     const settlement=state.settlement;
     const allowed=has('can_view_sensitive') || settlement.permissions?.can_view_sensitive===true;
     const beneficiary=settlement.beneficiary || data.beneficiary || {};
-    const rows=data.validation_results || data.validation || settlement.validation_results || [];
+    const rows=data.validation_results || data.validation?.fields || data.document_validation?.fields || (Array.isArray(data.validation)?data.validation:null) || settlement.validation_results || [];
     renderFields(rows);
     $('validationSummary').textContent=value(data,['validation_summary','validation_status'],'Validation results supplied by backend');
     $('settlementReference').textContent='Case: '+value(settlement,['settlement_reference','case_reference','id'],requestId);
