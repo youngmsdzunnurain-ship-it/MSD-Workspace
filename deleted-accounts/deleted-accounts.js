@@ -454,20 +454,6 @@
     close?.addEventListener('click', () => setOpen(false));
     scrim?.addEventListener('click', () => setOpen(false));
     document.addEventListener('keydown', (event) => { if (event.key === 'Escape') setOpen(false); });
-    const themeButton = $('themeToggle');
-    const applyTheme = (theme) => {
-      document.documentElement.setAttribute('data-theme', theme);
-      try { localStorage.setItem('sl-theme', theme); } catch (_) {}
-      if (themeButton) {
-        const icon = themeButton.querySelector('i');
-        if (icon) icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
-        themeButton.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-      }
-    };
-    let theme = 'light';
-    try { theme = localStorage.getItem('sl-theme') === 'dark' ? 'dark' : 'light'; } catch (_) {}
-    applyTheme(theme);
-    themeButton?.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
   }
   function setupList() {
     document.querySelectorAll('.account-tab').forEach((tab) => tab.addEventListener('click', () => {
