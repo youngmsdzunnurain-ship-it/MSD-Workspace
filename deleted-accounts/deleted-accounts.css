@@ -16,13 +16,17 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background-image: url("../images/skylelight-logo-transparent.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: min(78vw, 1050px) auto;
   opacity: .10;
+}
+body > * {
+  position: relative;
+  z-index: 1;
 }
 .app-column, .deleted-main, .report-main { background: transparent; }
 .deleted-main { background-color: rgba(244, 248, 250, .68); }
