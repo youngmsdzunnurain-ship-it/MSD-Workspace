@@ -219,8 +219,13 @@
       if (result.upload_success===true || ['success','successful','uploaded','received'].includes(uploadState.toLowerCase())) {
         show('uploadNotice',result.message || 'The backend confirmed receipt of the consent document. Verification status is shown in document history.','success');
         $('consentUploadForm').reset(); $('uploadSelection').textContent='No document selected.';
-        const history=await window.SkyleLightAPI.getDeletionConsentDocuments(requestId); renderDocuments(history);
         state.uploadKey='';
+        try {
+          const history=await window.SkyleLightAPI.getDeletionConsentDocuments(requestId);
+          renderDocuments(history);
+        } catch (historyError) {
+          show('uploadNotice','The backend confirmed the upload, but document history could not be refreshed: '+historyError.message,'');
+        }
       } else {
         show('uploadNotice',result.message || 'Backend response received. Upload status: '+uploadState+'. Check document history before retrying.','');
       }
