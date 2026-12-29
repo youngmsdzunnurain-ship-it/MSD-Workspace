@@ -119,7 +119,7 @@
       const st=value(r,['request_status','status'],'Unknown');
       const reviewAction=id?'<a class="button button-secondary button-small" href="request.html?request_id='+encodeURIComponent(id)+'">Review <i class="fa-solid fa-arrow-right"></i></a>':'<span class="status-badge neutral">Reference unavailable</span>';
       return '<tr><td class="tabular">'+safe(ref)+'</td><td>'+safe(name)+'</td><td>'+badge(st)+'</td><td class="tabular">'+submitted+'</td><td><strong>'+eligible+'</strong><br>'+badge(eligibility)+'</td><td class="action-col">'+reviewAction+'</td></tr>';
-    }).join('') : '<tr><td colspan="6"><div class="table-state"><strong>No eligible requests found</strong><small>There are no backend-returned eligible requests matching this view.</small></div></td></tr>';
+    }).join('') : '<tr><td colspan="6"><div class="table-state"><strong>No eligible requests found</strong><small>No eligible requests match your search or filter.</small></div></td></tr>';
     $('requestPagination').innerHTML=Array.from({length:pages},(_,i)=>'<button type="button" data-page="'+(i+1)+'" '+(i+1===state.page?'aria-current="page"':'')+'>'+(i+1)+'</button>').join('');
   }
 
@@ -164,7 +164,7 @@
     $('requestStatus').textContent=value(snapshot,['request_status','status'],'Unknown');
     const frozen=snapshot?.consent_dispatch_success===true && snapshot?.account_frozen===true;
     $('freezeStatus').className='status-badge '+(frozen?'success':'neutral');
-    $('freezeStatus').textContent=frozen?'Account frozen · backend confirmed':'Account active at this stage';
+    $('freezeStatus').textContent=frozen?'Account frozen · confirmed':'Account active at this stage';
   }
 
   function renderTemplate(template) {
@@ -172,11 +172,11 @@
     const id=value(template,['template_id','id'],'');
     const version=value(template,['version','template_version'],'');
     const url=value(template,['download_url','file_url','url'],'');
-    $('templateDescription').textContent=id ? value(template,['file_name','name'],'Blank consent template')+' · Version '+(version || 'not supplied') : 'No reusable blank consent template was supplied by the backend.';
+    $('templateDescription').textContent=id ? value(template,['file_name','name'],'Blank consent template')+' · Version '+(version || 'not supplied') : 'The approved blank consent template is not currently available.';
     if (url && (/^https?:\/\//i.test(url) || url.startsWith('/'))) { $('templateDownload').href=url; $('templateDownload').hidden=false; }
     const enabled=core.canDispatchConsent(template,has('can_dispatch_consent'),$('reviewAcknowledged')?.checked===true);
     $('dispatchConsent').disabled=!enabled;
-    $('dispatchHint').textContent=enabled?'Dispatch is recorded by the backend. The returned response determines whether the account is frozen.':(! $('reviewAcknowledged')?.checked?'Review the snapshot and confirm the acknowledgement before dispatch.':'Dispatch requires reviewer permission and a backend-managed template.');
+    $('dispatchHint').textContent=enabled?'The system will confirm whether the consent was sent and whether the account was frozen.':(! $('reviewAcknowledged')?.checked?'Review the snapshot and confirm the acknowledgement before dispatch.':'Dispatch requires reviewer permission and an approved blank template.');
   }
 
   function renderDocumentsUnavailable(error) {
@@ -222,9 +222,9 @@
       const result=payload(await window.SkyleLightAPI.dispatchDeletionConsent(requestId,value(state.template,['template_id','id']),value(state.template,['version','template_version'],''),state.dispatchKey));
       const frozen=core.isAccountFrozen(result);
       $('freezeStatus').className='status-badge '+(frozen?'success':'neutral');
-      $('freezeStatus').textContent=frozen?'Account frozen · backend confirmed':'Account remains active · backend did not confirm freezing';
-      if (result.dispatch_success===true) show('dispatchNotice',result.message || (frozen?'Consent dispatched and account freeze confirmed by backend.':'Consent dispatch confirmed; account freeze was not confirmed.'),'success');
-      else show('dispatchNotice',result.message || 'The backend did not confirm consent dispatch. You may safely retry using the same request key.','error');
+      $('freezeStatus').textContent=frozen?'Account frozen · confirmed':'Account remains active · freezing not confirmed';
+      if (result.dispatch_success===true) show('dispatchNotice',result.message || (frozen?'Consent was sent and the account freeze was confirmed.':'Consent dispatch was confirmed, but the account freeze was not.'),'success');
+      else show('dispatchNotice',result.message || 'Consent dispatch was not confirmed. You can safely retry this request.','error');
     } catch(error) { show('dispatchNotice','Consent dispatch failed: '+error.message+' Retry will reuse the same idempotency key.','error'); }
     finally { button.disabled=!core.canDispatchConsent(state.template,has('can_dispatch_consent'),$('reviewAcknowledged')?.checked===true); button.innerHTML='<i class="fa-solid fa-paper-plane"></i> Send Consent Form'; }
   }
@@ -242,7 +242,7 @@
       $('uploadProgress').style.width='100%'; $('uploadProgressLabel').textContent='Upload complete';
       const uploadState=String(value(result,['upload_status','document_status','status'],'Unknown'));
       if (result.upload_success===true || ['success','successful','uploaded','received'].includes(uploadState.toLowerCase())) {
-        show('uploadNotice',result.message || 'The backend confirmed receipt of the consent document. Verification status is shown in document history.','success');
+        show('uploadNotice',result.message || 'The consent document was received. Its verification status is shown in document history.','success');
         $('consentUploadForm').reset(); $('uploadSelection').textContent='No document selected.';
         state.uploadKey=''; state.uploadFingerprint='';
         try {
@@ -252,7 +252,7 @@
           show('uploadNotice','The backend confirmed the upload, but document history could not be refreshed: '+historyError.message,'');
         }
       } else {
-        show('uploadNotice',result.message || 'Backend response received. Upload status: '+uploadState+'. Check document history before retrying.','');
+        show('uploadNotice',result.message || 'Upload status: '+uploadState+'. Check document history before retrying.','');
       }
     } catch(error) { show('uploadNotice','Upload not confirmed: '+explainApiError(error)+' You can retry; the same idempotency key will be reused.','error'); }
     finally { button.disabled=!has('can_upload_consent_document') || !$('consentFile').files?.length; }
@@ -282,7 +282,7 @@
     const beneficiary=settlement.beneficiary || data.beneficiary || {};
     const rows=data.validation_results || data.validation?.fields || data.document_validation?.fields || (Array.isArray(data.validation)?data.validation:null) || settlement.validation_results || [];
     renderFields(rows);
-    $('validationSummary').textContent=value(data,['validation_summary','validation_status'],'Validation results supplied by backend');
+    $('validationSummary').textContent=value(data,['validation_summary','validation_status'],'Validation results for this case');
     $('settlementReference').textContent='Case: '+value(settlement,['settlement_reference','case_reference','id'],requestId);
     const payState=core.paymentState(value(settlement,['payment_state','payment_status'],''));
     $('paymentState').className='status-badge '+statusClass(payState);
@@ -305,7 +305,7 @@
     $('paymentAttempts').innerHTML=attempts.length?attempts.map((a,i)=>'<tr><td>'+(i+1)+'</td><td>'+dateTime(value(a,['created_at','attempted_at'],null))+'</td><td>'+safe(value(a,['payment_reference','reference']))+'</td><td>'+badge(core.paymentState(value(a,['payment_state','status'],'')))+'</td><td>'+badge(value(a,['reconciliation_status'],'Not supplied'))+'</td></tr>').join(''):'<tr><td colspan="5">No previous payment attempts returned.</td></tr>';
     const canPay=core.canSettle(settlement) && has('can_settle_payments');
     $('paySettle').disabled=!canPay || state.paymentBusy;
-    $('settleEligibility').textContent=canPay?'Backend confirms settlement preconditions have passed. Admin secret-key authorisation is still required.':'Pay/Settle is unavailable until the backend confirms eligibility and your permissions allow settlement.';
+    $('settleEligibility').textContent=canPay?'All settlement checks have passed. Admin secret-key authorisation is still required.':'Pay / Settle is unavailable until the required checks pass and your permissions allow settlement.';
   }
 
   async function loadSettlement() {
@@ -335,15 +335,15 @@
     const version=value(state.settlement,['version','settlement_version'],'current');
     const idempotencyKey=value(state.settlement,['idempotency_key'],'settlement:'+settleId+':'+version);
     closeSecretModal();
-    show('settlementNotice','Settlement request submitted. Waiting for the backend payment outcome…');
+    show('settlementNotice','Settlement request submitted. Waiting for the confirmed payment outcome…');
     try {
       const result=payload(await window.SkyleLightAPI.settleDeletionRequest(requestId,secretKey,idempotencyKey));
       const returnedState=core.paymentState(value(result,['payment_state','payment_status'],''));
       $('paymentState').className='status-badge '+statusClass(returnedState);
       $('paymentState').textContent=returnedState;
-      if (returnedState==='Successful') show('settlementNotice',result.message || 'The backend confirmed that the settlement was successful.','success');
-      else if (returnedState==='Failed') show('settlementNotice',result.message || 'The backend reported that settlement failed.','error');
-      else show('settlementNotice',result.message || 'Backend payment state: '+returnedState+'. No successful payment is assumed.','');
+      if (returnedState==='Successful') show('settlementNotice',result.message || 'The settlement was confirmed as successful.','success');
+      else if (returnedState==='Failed') show('settlementNotice',result.message || 'The settlement was reported as failed.','error');
+      else show('settlementNotice',result.message || 'Payment state: '+returnedState+'. No successful payment is assumed.','');
       if (Array.isArray(result.payment_attempts)) $('paymentAttempts').innerHTML=result.payment_attempts.map((a,i)=>'<tr><td>'+(i+1)+'</td><td>'+dateTime(value(a,['created_at','attempted_at'],null))+'</td><td>'+safe(value(a,['payment_reference','reference']))+'</td><td>'+badge(core.paymentState(value(a,['payment_state','status'],'')))+'</td><td>'+badge(value(a,['reconciliation_status'],'Not supplied'))+'</td></tr>').join('');
     } catch(error) { show('settlementNotice','Settlement outcome was not confirmed: '+error.message+' Check the case status before retrying.','error'); }
     finally { state.paymentBusy=false; $('confirmSettlement').disabled=false; $('paySettle').disabled=!(core.canSettle(state.settlement)&&has('can_settle_payments')); }
