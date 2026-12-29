@@ -52,6 +52,11 @@
     el.className = ('notice '+kind).trim(); el.textContent = message; el.hidden = false;
   };
   const hide = id => { if ($(id)) $(id).hidden = true; };
+  const explainApiError = error => {
+    const message=String(error?.message || 'The request could not be completed.');
+    if (/non-JSON response/i.test(message)) return 'The review service returned a non-JSON response ('+(message.match(/HTTP \d+/)?.[0] || 'HTTP status unavailable')+'). The frontend is reachable, but the required backend JSON handler is not connected or is returning an HTML page. No records or workflow outcomes have been assumed.';
+    return message;
+  };
   const denied = message => {
     const main = $('main-content');
     if (main) main.innerHTML = '<section class="review-panel"><div class="table-state"><i class="fa-solid fa-lock"></i><strong>Access unavailable</strong><small>'+safe(message || 'Your account is not authorised to view this workspace.')+'</small><a class="button button-secondary" href="../Dashboard-Fix/dashboard.html">Return to dashboard</a></div></section>';
@@ -119,6 +124,7 @@
     } catch (error) {
       $('requestRows').innerHTML='<tr><td colspan="6"><div class="table-state"><strong>Request queue unavailable</strong><small>'+safe(error.message)+'</small></div></td></tr>';
       $('requestSummary').textContent='Unable to load requests';
+      show('requestNotice',explainApiError(error),'error');
     }
   }
 
@@ -187,7 +193,7 @@
       else { $('templateDescription').textContent='Template unavailable: '+results[1].reason.message; }
       if (results[2].status==='fulfilled') renderDocuments(results[2].value);
       else renderDocuments({records:[]});
-    } catch(error) { show('detailNotice','Unable to load the first-review snapshot: '+error.message,'error'); }
+    } catch(error) { show('detailNotice','Unable to load the first-review snapshot: '+explainApiError(error),'error'); }
   }
 
   async function dispatchConsent() {
@@ -292,7 +298,7 @@
       setAvatar();
       const response=payload(await window.SkyleLightAPI.getCfoSettlementReview(requestId));
       renderSettlement(response);
-    } catch(error) { show('settlementNotice','Unable to load CFO settlement review: '+error.message,'error'); }
+    } catch(error) { show('settlementNotice','Unable to load CFO settlement review: '+explainApiError(error),'error'); }
   }
 
   function openSecretModal() {
