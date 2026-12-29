@@ -25,7 +25,7 @@
   }
 
   function paymentState(value) {
-    const key = String(value || '').trim().toLowerCase().replace(/[\\s-]+/g, '_');
+    const key = String(value || '').trim().toLowerCase().replace(/[\s-]+/g, '_');
     const states = {
       pending: 'Pending',
       processing: 'Processing',
