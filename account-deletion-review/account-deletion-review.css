@@ -188,7 +188,8 @@ body { background:#f4f8fa; color:#202b3a; }\n.review-main { background-color:rgb
   outline:3px solid rgba(34,104,158,.35);
   outline-offset:2px;
 }
-@media (max-width:720px) {
+@media (max-width:1024px) {
+  body::before { background-size:min(94vw, 720px) auto; opacity:.10; }
   .app-column { margin-left:0; }
   .review-main { padding:20px 14px 32px; }
   .review-intro h1 { font-size:clamp(1.55rem,6vw,1.9rem); line-height:1.2; }
