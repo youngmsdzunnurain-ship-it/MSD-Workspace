@@ -113,3 +113,16 @@ test('API client exposes every requested review workflow operation', () => {
     'settleDeletionRequest'
   ]) assert.ok(api.includes(method), method + ' is missing from the shared API client');
 });
+
+
+test('failed consent-history retrieval is not presented as an empty history', () => {
+  const js = fs.readFileSync(path.join(__dirname, '../account-deletion-review/account-deletion-review.js'), 'utf8');
+  assert.match(js, /Document history unavailable/);
+  assert.doesNotMatch(js, /else renderDocuments\(\{records:\[\]\}\)/);
+});
+
+test('changing the selected consent file resets its upload idempotency key', () => {
+  const js = fs.readFileSync(path.join(__dirname, '../account-deletion-review/account-deletion-review.js'), 'utf8');
+  assert.match(js, /uploadFingerprint/);
+  assert.match(js, /state\.uploadKey\s*=\s*''/);
+});
