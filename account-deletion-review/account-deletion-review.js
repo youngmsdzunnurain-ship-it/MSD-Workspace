@@ -36,7 +36,8 @@
     if (['approved','eligible','successful','success','verified','match','paid','complete','completed'].includes(s)) return 'success';
     if (['pending','processing','under-review','awaiting','in-progress','missing'].includes(s)) return 'pending';
     if (['rejected','failed','mismatch','error'].includes(s)) return 'failed';
-    if (['unreadable','unverified'].includes(s)) return 'unreadable';
+    if (s.includes('unreadable')) return 'unreadable';
+    if (s.includes('unverified')) return 'unverified';
     return 'neutral';
   };
   const badge = v => '<span class="status-badge '+statusClass(v)+'">'+safe(v || 'Not supplied')+'</span>';
