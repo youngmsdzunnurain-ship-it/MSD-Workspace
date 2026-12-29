@@ -33,3 +33,17 @@ test('consent upload accepts supported Word and PDF documents only', () => {
   assert.equal(core.isConsentDocumentFile({ name: 'consent.docx', type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' }), true);
   assert.equal(core.isConsentDocumentFile({ name: 'script.exe', type: 'application/octet-stream' }), false);
 });
+
+test('payment state labels cover all backend payment outcomes', () => {
+  assert.equal(core.paymentState('pending'), 'Pending');
+  assert.equal(core.paymentState('processing'), 'Processing');
+  assert.equal(core.paymentState('successful'), 'Successful');
+  assert.equal(core.paymentState('failed'), 'Failed');
+  assert.equal(core.paymentState('reconciliation_required'), 'Reconciliation required');
+});
+
+test('frontend permission checks require explicit boolean grants', () => {
+  assert.equal(core.hasPermission({ can_review_deletion_requests: true }, 'can_review_deletion_requests'), true);
+  assert.equal(core.hasPermission({ can_review_deletion_requests: 'true' }, 'can_review_deletion_requests'), false);
+  assert.equal(core.hasPermission({}, 'can_review_deletion_requests'), false);
+});
