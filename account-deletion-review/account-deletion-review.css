@@ -4,6 +4,9 @@ html,body { min-height:100%; }
 body { background:#f4f8fa; color-scheme:light; position:relative; isolation:isolate; }
 body::before { content:""; position:fixed; inset:0; z-index:0; pointer-events:none; background:url("../images/skylelight-logo-transparent.png") no-repeat center center / min(78vw,1050px) auto; opacity:.10; }
 body>* { position:relative; z-index:1; }
+.sidebar { transform:translateX(0); }
+.sidebar__close { display:none; }
+.app-column { margin-left:var(--sidebar-width); min-height:100vh; min-height:100dvh; }
 .app-column,.review-main { background:transparent; }
 .review-main { background:rgba(244,248,250,.68); max-width:1480px; padding:30px clamp(16px,3vw,38px) 42px; }
 .review-intro { align-items:center; gap:20px; margin-bottom:22px; }
@@ -130,5 +133,6 @@ body>* { position:relative; z-index:1; }
 .spinner { width:20px; height:20px; border:2px solid #dce5ec; border-top-color:var(--color-primary); border-radius:50%; animation:review-spin .8s linear infinite; }
 @keyframes review-spin { to { transform:rotate(360deg); } }
 @media (max-width:900px) { .review-overview { grid-template-columns:repeat(2,minmax(0,1fr)); } .review-overview .overview-card:last-child { grid-column:1/-1; } .settlement-grid { grid-template-columns:1fr; gap:0; } }
+@media (max-width:720px) { .sidebar { transform:translateX(-100%); } .sidebar.is-open { transform:translateX(0); } .sidebar__close { display:inline-flex; } .app-column { margin-left:0; } }
 @media (max-width:640px) { .review-main { padding:22px 12px 30px; } .review-intro { align-items:flex-start; flex-direction:column; } .review-overview { grid-template-columns:1fr; gap:9px; } .review-overview .overview-card:last-child { grid-column:auto; } .overview-card { padding:13px 14px; } .review-panel-heading { align-items:flex-start; flex-direction:column; padding:17px 15px 14px; } .review-toolbar { flex-direction:column; padding:0 15px 14px; } .filter-control { min-width:0; } .records-table { min-width:760px; } .records-table th:first-child,.records-table td:first-child { padding-left:15px; } .records-table th:last-child,.records-table td:last-child { padding-right:15px; } .table-footer { align-items:flex-start; flex-direction:column; padding:12px 15px; } .detail-grid { grid-template-columns:1fr; padding:0 12px 14px; } .template-card,.consent-instructions { margin-left:14px; margin-right:14px; } .workflow-actions,.upload-panel { margin-left:14px; margin-right:14px; } .workflow-actions { padding-left:0; padding-right:0; } .document-history { padding-left:14px; padding-right:14px; } .history-item { align-items:flex-start; flex-direction:column; } .settle-action-panel { align-items:stretch; flex-direction:column; padding:16px; } .settle-action-panel .button { width:100%; } .persistent-notice { padding:12px; } .notice { margin-left:14px; margin-right:14px; } .detail-actions { align-items:flex-start; flex-direction:column; } .secret-modal { padding:21px 17px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
