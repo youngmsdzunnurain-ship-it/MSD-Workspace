@@ -236,3 +236,92 @@ body > * {
   a { color: inherit !important; text-decoration: none !important; }
   .audit-report, .report-section, .meta-tile { box-shadow: none !important; }
 }
+
+/* Refined audit-register tables: restrained zebra striping, compact density,
+   and a clear scan path across dates, outcomes, statuses and report actions. */
+.records-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.records-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 11px 13px;
+  color: #53647b;
+  background: #edf3fa;
+  border-top: 1px solid #e1e9f3;
+  border-bottom: 1px solid #dce6f1;
+  font-size: .62rem;
+  font-weight: 750;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.records-table tbody td {
+  padding: 11px 13px;
+  border-bottom: 1px solid #e9eef5;
+  background: #fff;
+  font-size: .69rem;
+  line-height: 1.45;
+  transition: background-color .15s ease;
+}
+.records-table tbody tr:nth-child(even) td {
+  background: rgba(49, 95, 189, .045);
+}
+.records-table tbody tr:hover td {
+  background: rgba(49, 95, 189, .095);
+}
+.records-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.records-table .tabular {
+  white-space: nowrap;
+  color: #43536a;
+  font-size: .67rem;
+  font-weight: 550;
+}
+.records-table .reference-code {
+  border: 1px solid rgba(49, 95, 189, .12);
+  background: rgba(49, 95, 189, .07);
+  font-size: .65rem;
+}
+.records-table .status-badge {
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 15%, transparent);
+  font-size: .6rem;
+  letter-spacing: .005em;
+}
+.records-table .report-link {
+  min-height: 30px;
+  padding: 6px 9px;
+  font-size: .63rem;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(18, 35, 63, .04);
+}
+.records-table .report-link:focus-visible,
+.records-table a:focus-visible {
+  outline: 3px solid rgba(49, 95, 189, .28);
+  outline-offset: 2px;
+}
+.audit-subtable tbody tr:nth-child(even) td {
+  background: rgba(49, 95, 189, .045);
+}
+.audit-subtable tbody tr:hover td {
+  background: rgba(49, 95, 189, .085);
+}
+.audit-subtable th {
+  background: #edf3fa;
+  color: #53647b;
+  font-weight: 750;
+  letter-spacing: .035em;
+  text-transform: uppercase;
+}
+@media (max-width: 620px) {
+  .records-table thead th { padding: 10px 11px; }
+  .records-table tbody td { padding: 10px 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .records-table tbody td { transition: none; }
+}
