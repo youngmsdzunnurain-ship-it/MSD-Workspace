@@ -12,18 +12,18 @@ This feature is implemented as a frontend-only workspace inside `deleted-account
 The pages import `Dashboard-Fix/admin-dashboard.css` and use the existing logo at `images/skylelight-logo-transparent.png`. The shared Poppins typography, navy sidebar, blue primary, cyan wordmark, gold accent, watermark, header and footer are retained. Each page contains exactly one watermark element.
 
 ## Frontend API contract (backend mapping required)
-The frontend makes authenticated, read-only GET requests with `credentials: 'include'` and `Accept: application/json`:
+The feature uses the existing shared `js/api.js` client. Requests are authenticated POSTs with cookies, JSON payloads, the established `action` field, `deviceId`, and `X-Client: web`.
 
-| Purpose | Expected endpoint |
-| --- | --- |
-| Customer deletion list | `GET /api/admin/deleted-accounts/customers` |
-| Admin deletion list | `GET /api/admin/deleted-accounts/admins` |
-| Customer audit snapshot | `GET /api/admin/deleted-accounts/customers/{id}` |
-| Admin audit snapshot | `GET /api/admin/deleted-accounts/admins/{id}` |
+| Purpose | Endpoint | Action |
+| --- | --- | --- |
+| Customer deletion list | `POST /api/admin/deleted-accounts` | `fetch-deleted-customer-records` |
+| Admin deletion list | `POST /api/admin/deleted-accounts` | `fetch-deleted-admin-records` |
+| Customer audit snapshot | `POST /api/admin/deleted-accounts` | `fetch-customer-deletion-audit` |
+| Admin audit snapshot | `POST /api/admin/deleted-accounts` | `fetch-admin-deletion-audit` |
 
-These are frontend integration paths, not a claim that those routes already exist. The backend must map customer requests to the historical `user_account_deletion` source and administrator requests to `admin_account_deletion`. The UI does not query `users` or `admins` to reconstruct deleted accounts.
+List requests include `page` and `limit`; report requests include `id`. These are frontend integration actions, not a claim that the backend route or actions already exist. The backend must map customer-list and customer-report actions to the historical `user_account_deletion` source and administrator actions to `admin_account_deletion`. The UI must not query `users` or `admins` to reconstruct deleted accounts.
 
-The client accepts common response envelopes: a raw array, `{records: []}`, `{data: {records: []}}`, or `{data: []}`. Report responses may use `{record: {...}}`, `{data: {record: {...}}}`, or a direct snapshot object. The exact field aliases supported are documented in `deleted-accounts.js`.
+The client accepts common response envelopes: a raw array, `{records: []}`, `{data: {records: []}}`, `{data: []}`, and report responses shaped as `{record: {...}}`, `{data: {record: {...}}`, or a direct snapshot object. The field aliases used for the customer and administrator audit sections are handled in `deleted-accounts.js`.
 
 ## Security and read-only behavior
 - All calls are GET only; there are no write, restore, edit, reactivate or delete actions.
