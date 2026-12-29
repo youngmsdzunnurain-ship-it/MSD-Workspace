@@ -136,7 +136,7 @@
       renderRequests();
       hide('requestNotice');
     } catch (error) {
-      $('requestRows').innerHTML='<tr><td colspan="6"><div class="table-state"><strong>Request queue unavailable</strong><small>'+safe(error.message)+'</small></div></td></tr>';
+      $('requestRows').innerHTML='<tr><td colspan="6"><div class="table-state"><strong>Request queue unavailable</strong><small>'+safe(explainApiError(error))+'</small></div></td></tr>';
       $('requestSummary').textContent='Unable to load requests';
       show('requestNotice',explainApiError(error),'error');
     }
@@ -250,7 +250,7 @@
       } else {
         show('uploadNotice',result.message || 'Backend response received. Upload status: '+uploadState+'. Check document history before retrying.','');
       }
-    } catch(error) { show('uploadNotice','Upload not confirmed: '+error.message+' You can retry; the same idempotency key will be reused.','error'); }
+    } catch(error) { show('uploadNotice','Upload not confirmed: '+explainApiError(error)+' You can retry; the same idempotency key will be reused.','error'); }
     finally { button.disabled=!has('can_upload_consent_document') || !$('consentFile').files?.length; }
   }
 
