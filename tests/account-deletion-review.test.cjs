@@ -82,7 +82,7 @@ test('review sidebar follows the approved mobile drawer breakpoint and controls'
 test('request overview uses clear reviewer-facing language', () => {
   const html = fs.readFileSync(path.join(__dirname, '../account-deletion-review/index.html'), 'utf8');
   assert.match(html, /Cases available for review/);
-  assert.match(html, /Minimum waiting period/);
+  assert.match(html, /Minimum 30-day period/);
   assert.match(html, /Access based on your permissions/);
   assert.doesNotMatch(html, /Returned by backend|Eligibility is backend determined|Role and permission checked|Backend source/);
 });
