@@ -43,7 +43,7 @@
   const payload = r => r && r.data && typeof r.data === 'object' ? r.data : (r || {});
   const recordsFrom = r => {
     const p = payload(r);
-    const candidates = [p.eligible_requests,p.requests,p.records,p.results,p.items,p.data];
+    const candidates = [p.eligible_requests,p.requests,p.records,p.results,p.items,p.documents,p.document_history,p.data];
     return candidates.find(Array.isArray) || [];
   };
   const show = (id, message, kind = '') => {
@@ -97,7 +97,8 @@
       const eligible=date(value(r,['eligibility_date','waiting_period_ends_at','eligible_at'],null));
       const eligibility=value(r,['eligibility_status','waiting_period_status','eligibility_label'],'—');
       const st=value(r,['request_status','status'],'Unknown');
-      return '<tr><td class="tabular">'+safe(ref)+'</td><td>'+safe(name)+'</td><td>'+badge(st)+'</td><td class="tabular">'+submitted+'</td><td><strong>'+eligible+'</strong><br>'+badge(eligibility)+'</td><td class="action-col"><a class="button button-secondary button-small" href="request.html?request_id='+encodeURIComponent(id)+'">Review <i class="fa-solid fa-arrow-right"></i></a></td></tr>';
+      const reviewAction=id?'<a class="button button-secondary button-small" href="request.html?request_id='+encodeURIComponent(id)+'">Review <i class="fa-solid fa-arrow-right"></i></a>':'<span class="status-badge neutral">Reference unavailable</span>';
+      return '<tr><td class="tabular">'+safe(ref)+'</td><td>'+safe(name)+'</td><td>'+badge(st)+'</td><td class="tabular">'+submitted+'</td><td><strong>'+eligible+'</strong><br>'+badge(eligibility)+'</td><td class="action-col">'+reviewAction+'</td></tr>';
     }).join('') : '<tr><td colspan="6"><div class="table-state"><strong>No eligible requests found</strong><small>There are no backend-returned eligible requests matching this view.</small></div></td></tr>';
     $('requestPagination').innerHTML=Array.from({length:pages},(_,i)=>'<button type="button" data-page="'+(i+1)+'" '+(i+1===state.page?'aria-current="page"':'')+'>'+(i+1)+'</button>').join('');
   }
@@ -151,7 +152,7 @@
     const version=value(template,['version','template_version'],'');
     const url=value(template,['download_url','file_url','url'],'');
     $('templateDescription').textContent=id ? value(template,['file_name','name'],'Blank consent template')+' · Version '+(version || 'not supplied') : 'No reusable blank consent template was supplied by the backend.';
-    if (url && /^https?:\/\//i.test(url)) { $('templateDownload').href=url; $('templateDownload').hidden=false; }
+    if (url && (/^https?:\/\//i.test(url) || url.startsWith('/'))) { $('templateDownload').href=url; $('templateDownload').hidden=false; }
     const enabled=!!id && has('can_dispatch_consent');
     $('dispatchConsent').disabled=!enabled;
     $('dispatchHint').textContent=enabled?'Dispatch is recorded by the backend. The returned response determines whether the account is frozen.':'Dispatch requires reviewer permission and a backend-managed template.';
@@ -214,10 +215,15 @@
     try {
       const result=payload(await window.SkyleLightAPI.uploadDeletionConsentDocument(requestId,file,state.uploadKey,pct=>{ $('uploadProgress').style.width=pct+'%'; $('uploadProgressLabel').textContent='Uploading '+pct+'%'; }));
       $('uploadProgress').style.width='100%'; $('uploadProgressLabel').textContent='Upload complete';
-      show('uploadNotice',result.message || 'The backend received the consent document. Verification status is shown in document history.','success');
-      $('consentUploadForm').reset(); $('uploadSelection').textContent='No document selected.';
-      const history=await window.SkyleLightAPI.getDeletionConsentDocuments(requestId); renderDocuments(history);
-      state.uploadKey='';
+      const uploadState=String(value(result,['upload_status','document_status','status'],'Unknown'));
+      if (result.upload_success===true || ['success','successful','uploaded','received'].includes(uploadState.toLowerCase())) {
+        show('uploadNotice',result.message || 'The backend confirmed receipt of the consent document. Verification status is shown in document history.','success');
+        $('consentUploadForm').reset(); $('uploadSelection').textContent='No document selected.';
+        const history=await window.SkyleLightAPI.getDeletionConsentDocuments(requestId); renderDocuments(history);
+        state.uploadKey='';
+      } else {
+        show('uploadNotice',result.message || 'Backend response received. Upload status: '+uploadState+'. Check document history before retrying.','');
+      }
     } catch(error) { show('uploadNotice','Upload not confirmed: '+error.message+' You can retry; the same idempotency key will be reused.','error'); }
     finally { button.disabled=!has('can_upload_consent_document'); }
   }
