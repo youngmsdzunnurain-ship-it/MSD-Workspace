@@ -71,7 +71,7 @@
   function setupSidebar() {
     const sidebar=$('sidebar'), scrim=$('sidebarScrim'), toggle=$('sidebarToggle'), close=$('sidebarClose');
     const closeNav=()=>{sidebar?.classList.remove('is-open');if(scrim)scrim.hidden=true;if(toggle)toggle.setAttribute('aria-expanded','false');};
-    toggle?.addEventListener('click',()=>{sidebar?.classList.toggle('is-open');if(scrim)scrim.hidden=!sidebar?.classList.contains('is-open');toggle.setAttribute('aria-expanded',String(sidebar?.classList.contains('open')));});
+    toggle?.addEventListener('click',()=>{sidebar?.classList.toggle('is-open');if(scrim)scrim.hidden=!sidebar?.classList.contains('is-open');toggle.setAttribute('aria-expanded',String(sidebar?.classList.contains('is-open')));});
     close?.addEventListener('click',closeNav);scrim?.addEventListener('click',closeNav);
   }
 
