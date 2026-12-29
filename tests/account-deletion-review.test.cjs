@@ -77,3 +77,39 @@ test('review sidebar follows the approved mobile drawer breakpoint and controls'
   assert.ok(js.includes("$('sidebarScrim')"));
   assert.match(js, /addEventListener\('keydown'/);
 });
+
+
+test('request overview uses clear reviewer-facing language', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../account-deletion-review/index.html'), 'utf8');
+  assert.match(html, /Cases available for review/);
+  assert.match(html, /Minimum waiting period/);
+  assert.match(html, /Access based on your permissions/);
+  assert.doesNotMatch(html, /Returned by backend|Eligibility is backend determined|Role and permission checked|Backend source/);
+});
+
+test('review pages include complete private admin metadata', () => {
+  for (const file of ['index.html', 'request.html', 'settlement.html']) {
+    const html = fs.readFileSync(path.join(__dirname, '../account-deletion-review', file), 'utf8');
+    assert.match(html, /<meta name="description"/);
+    assert.match(html, /<meta name="robots" content="noindex,nofollow"/);
+    assert.match(html, /<meta name="viewport"/);
+    assert.match(html, /<meta name="theme-color"/);
+  }
+});
+
+test('review stylesheet has no escaped newline text that invalidates CSS rules', () => {
+  const css = fs.readFileSync(path.join(__dirname, '../account-deletion-review/account-deletion-review.css'), 'utf8');
+  assert.doesNotMatch(css, /\\n/);
+  assert.match(css, /\.review-main\s*\{\s*background-color:\s*rgba\(244,\s*248,\s*250,\s*\.68\)/);
+});
+
+test('API client exposes every requested review workflow operation', () => {
+  const api = fs.readFileSync(path.join(__dirname, '../js/api.js'), 'utf8');
+  for (const method of [
+    'getAccountDeletionReviewPermissions', 'getEligibleDeletionRequests',
+    'getDeletionFirstReview', 'getDeletionConsentTemplate',
+    'dispatchDeletionConsent', 'getDeletionConsentDocuments',
+    'uploadDeletionConsentDocument', 'getCfoSettlementReview',
+    'settleDeletionRequest'
+  ]) assert.ok(api.includes(method), method + ' is missing from the shared API client');
+});
