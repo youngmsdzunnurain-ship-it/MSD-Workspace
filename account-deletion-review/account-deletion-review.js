@@ -76,9 +76,23 @@
 
   function setupSidebar() {
     const sidebar=$('sidebar'), scrim=$('sidebarScrim'), toggle=$('sidebarToggle'), close=$('sidebarClose');
-    const closeNav=()=>{sidebar?.classList.remove('is-open');if(scrim)scrim.hidden=true;if(toggle)toggle.setAttribute('aria-expanded','false');};
-    toggle?.addEventListener('click',()=>{sidebar?.classList.toggle('is-open');if(scrim)scrim.hidden=!sidebar?.classList.contains('is-open');toggle.setAttribute('aria-expanded',String(sidebar?.classList.contains('is-open')));});
-    close?.addEventListener('click',closeNav);scrim?.addEventListener('click',closeNav);
+    if (!sidebar || !toggle || !scrim) return;
+    const setOpen = open => {
+      sidebar.classList.toggle('is-open', open);
+      scrim.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      document.body.classList.toggle('navigation-open', open);
+    };
+    toggle.addEventListener('click', () => setOpen(!sidebar.classList.contains('is-open')));
+    close?.addEventListener('click', () => setOpen(false));
+    scrim.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+    sidebar.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      if (window.matchMedia('(max-width: 1024px)').matches) setOpen(false);
+    }));
   }
 
   function renderRequests() {
