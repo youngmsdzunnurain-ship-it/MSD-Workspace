@@ -6,7 +6,7 @@
   const params = new URLSearchParams(window.location.search);
   const page = document.body.dataset.page || '';
   const requestId = params.get('request_id') || params.get('id') || '';
-  const state = { permissions: {}, request: null, template: null, dispatchKey: '', uploadKey: '', settlement: null, paymentBusy: false, records: [], page: 1, pageSize: 10 };
+  const state = { permissions: {}, request: null, template: null, dispatchKey: '', uploadKey: '', uploadFingerprint: '', settlement: null, paymentBusy: false, records: [], page: 1, pageSize: 10 };
 
   const value = (obj, keys, fallback = '—') => {
     for (const key of keys) {
@@ -179,6 +179,10 @@
     $('dispatchHint').textContent=enabled?'Dispatch is recorded by the backend. The returned response determines whether the account is frozen.':(! $('reviewAcknowledged')?.checked?'Review the snapshot and confirm the acknowledgement before dispatch.':'Dispatch requires reviewer permission and a backend-managed template.');
   }
 
+  function renderDocumentsUnavailable(error) {
+    $('documentHistory').innerHTML='<div class="table-state"><strong>Document history unavailable</strong><small>'+safe(explainApiError(error))+'</small></div>';
+  }
+
   function renderDocuments(response) {
     const list=recordsFrom(response);
     if (!list.length) { $('documentHistory').innerHTML='<div class="table-state"><strong>No consent submissions recorded</strong><small>Previous submissions will remain listed here after upload.</small></div>'; return; }
@@ -206,7 +210,7 @@
       if (results[1].status==='fulfilled') renderTemplate(payload(results[1].value).template || payload(results[1].value));
       else { $('templateDescription').textContent='Template unavailable: '+results[1].reason.message; }
       if (results[2].status==='fulfilled') renderDocuments(results[2].value);
-      else renderDocuments({records:[]});
+      else renderDocumentsUnavailable(results[2].reason);
     } catch(error) { show('detailNotice','Unable to load the first-review snapshot: '+explainApiError(error),'error'); }
   }
 
@@ -240,7 +244,7 @@
       if (result.upload_success===true || ['success','successful','uploaded','received'].includes(uploadState.toLowerCase())) {
         show('uploadNotice',result.message || 'The backend confirmed receipt of the consent document. Verification status is shown in document history.','success');
         $('consentUploadForm').reset(); $('uploadSelection').textContent='No document selected.';
-        state.uploadKey='';
+        state.uploadKey=''; state.uploadFingerprint='';
         try {
           const history=await window.SkyleLightAPI.getDeletionConsentDocuments(requestId);
           renderDocuments(history);
@@ -356,7 +360,7 @@
   } else if (page==='deletion-request-detail') {
     $('dispatchConsent')?.addEventListener('click',dispatchConsent);
     $('reviewAcknowledged')?.addEventListener('change',()=>renderTemplate(state.template || {}));
-    $('consentFile')?.addEventListener('change',()=>{const file=$('consentFile').files?.[0];$('uploadSelection').textContent=file?file.name+' · '+Math.ceil(file.size/1024)+' KB':'No document selected.';$('uploadConsent').disabled=!file || !has('can_upload_consent_document');});
+    $('consentFile')?.addEventListener('change',()=>{const file=$('consentFile').files?.[0];const fingerprint=file?[file.name,file.size,file.lastModified].join(':'):'';if(state.uploadFingerprint!==fingerprint){state.uploadKey='';state.uploadFingerprint=fingerprint;} $('uploadSelection').textContent=file?file.name+' · '+Math.ceil(file.size/1024)+' KB':'No document selected.';$('uploadConsent').disabled=!file || !has('can_upload_consent_document');});
     $('consentUploadForm')?.addEventListener('submit',uploadConsent);
     loadRequestDetail();
   } else if (page==='cfo-settlement') {
