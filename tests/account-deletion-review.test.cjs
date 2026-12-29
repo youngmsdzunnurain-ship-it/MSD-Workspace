@@ -47,3 +47,10 @@ test('frontend permission checks require explicit boolean grants', () => {
   assert.equal(core.hasPermission({ can_review_deletion_requests: 'true' }, 'can_review_deletion_requests'), false);
   assert.equal(core.hasPermission({}, 'can_review_deletion_requests'), false);
 });
+
+test('consent dispatch requires a valid template, permission and reviewer acknowledgement', () => {
+  assert.equal(core.canDispatchConsent({ template_id: 'template-1' }, true, true), true);
+  assert.equal(core.canDispatchConsent({ template_id: 'template-1' }, true, false), false);
+  assert.equal(core.canDispatchConsent({ template_id: 'template-1' }, false, true), false);
+  assert.equal(core.canDispatchConsent({}, true, true), false);
+});
