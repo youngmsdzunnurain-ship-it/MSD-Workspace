@@ -153,9 +153,7 @@ body>* { position:relative; z-index:1; }
 
 
 /* Final readability, contrast and touch-target refinements. Keep the shared SkyleLight shell. */
-body { background:#f5f8fa; color:#202b3a; }
-body::before { opacity:.045; }
-.review-main { background:rgba(245,248,250,.78); }
+body { background:#f4f8fa; color:#202b3a; }\n.review-main { background-color:rgba(244,248,250,.68); }
 .review-intro .eyebrow,.section-kicker { font-size:.74rem; }
 .review-intro p { font-size:.9rem; color:#536174; }
 .permission-pill,.source-indicator { font-size:.78rem; color:#435166; }
