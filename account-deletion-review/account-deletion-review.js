@@ -153,9 +153,9 @@
     const url=value(template,['download_url','file_url','url'],'');
     $('templateDescription').textContent=id ? value(template,['file_name','name'],'Blank consent template')+' · Version '+(version || 'not supplied') : 'No reusable blank consent template was supplied by the backend.';
     if (url && (/^https?:\/\//i.test(url) || url.startsWith('/'))) { $('templateDownload').href=url; $('templateDownload').hidden=false; }
-    const enabled=!!id && has('can_dispatch_consent');
+    const enabled=core.canDispatchConsent(template,has('can_dispatch_consent'),$('reviewAcknowledged')?.checked===true);
     $('dispatchConsent').disabled=!enabled;
-    $('dispatchHint').textContent=enabled?'Dispatch is recorded by the backend. The returned response determines whether the account is frozen.':'Dispatch requires reviewer permission and a backend-managed template.';
+    $('dispatchHint').textContent=enabled?'Dispatch is recorded by the backend. The returned response determines whether the account is frozen.':(! $('reviewAcknowledged')?.checked?'Review the snapshot and confirm the acknowledgement before dispatch.':'Dispatch requires reviewer permission and a backend-managed template.');
   }
 
   function renderDocuments(response) {
@@ -190,7 +190,7 @@
   }
 
   async function dispatchConsent() {
-    if (!state.template || !has('can_dispatch_consent')) return;
+    if (!core.canDispatchConsent(state.template,has('can_dispatch_consent'),$('reviewAcknowledged')?.checked===true)) return;
     const button=$('dispatchConsent'); button.disabled=true; button.textContent='Dispatching…';
     if (!state.dispatchKey) state.dispatchKey='consent:'+requestId+':'+value(state.template,['template_id','id'],'blank')+':'+value(state.template,['version','template_version'],'current');
     try {
@@ -201,7 +201,7 @@
       if (result.dispatch_success===true) show('dispatchNotice',result.message || (frozen?'Consent dispatched and account freeze confirmed by backend.':'Consent dispatch confirmed; account freeze was not confirmed.'),'success');
       else show('dispatchNotice',result.message || 'The backend did not confirm consent dispatch. You may safely retry using the same request key.','error');
     } catch(error) { show('dispatchNotice','Consent dispatch failed: '+error.message+' Retry will reuse the same idempotency key.','error'); }
-    finally { button.disabled=!has('can_dispatch_consent'); button.innerHTML='<i class="fa-solid fa-paper-plane"></i> Send Consent Form'; }
+    finally { button.disabled=!core.canDispatchConsent(state.template,has('can_dispatch_consent'),$('reviewAcknowledged')?.checked===true); button.innerHTML='<i class="fa-solid fa-paper-plane"></i> Send Consent Form'; }
   }
 
   async function uploadConsent(event) {
@@ -334,6 +334,7 @@
     loadRequests();
   } else if (page==='deletion-request-detail') {
     $('dispatchConsent')?.addEventListener('click',dispatchConsent);
+    $('reviewAcknowledged')?.addEventListener('change',()=>renderTemplate(state.template || {}));
     $('consentFile')?.addEventListener('change',()=>{const file=$('consentFile').files?.[0];$('uploadSelection').textContent=file?file.name+' · '+Math.ceil(file.size/1024)+' KB':'No document selected.';$('uploadConsent').disabled=!file || !has('can_upload_consent_document');});
     $('consentUploadForm')?.addEventListener('submit',uploadConsent);
     loadRequestDetail();
