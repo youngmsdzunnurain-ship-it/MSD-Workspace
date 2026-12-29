@@ -54,7 +54,7 @@
   const hide = id => { if ($(id)) $(id).hidden = true; };
   const explainApiError = error => {
     const message=String(error?.message || 'The request could not be completed.');
-    if (/non-JSON response/i.test(message)) return 'The review service returned a non-JSON response ('+(message.match(/HTTP \d+/)?.[0] || 'HTTP status unavailable')+'). The frontend is reachable, but the required backend JSON handler is not connected or is returning an HTML page. No records or workflow outcomes have been assumed.';
+    if (/non-JSON response/i.test(message)) return 'The service returned an unexpected response. Please refresh the page. If the problem continues, contact your system administrator.';
     return message;
   };
   const denied = message => {
@@ -249,7 +249,7 @@
           const history=await window.SkyleLightAPI.getDeletionConsentDocuments(requestId);
           renderDocuments(history);
         } catch (historyError) {
-          show('uploadNotice','The backend confirmed the upload, but document history could not be refreshed: '+historyError.message,'');
+          show('uploadNotice','The upload was confirmed, but document history could not be refreshed: '+explainApiError(historyError),'');
         }
       } else {
         show('uploadNotice',result.message || 'Upload status: '+uploadState+'. Check document history before retrying.','');
@@ -259,7 +259,7 @@
   }
 
   function renderFields(rows) {
-    if (!Array.isArray(rows) || !rows.length) { $('validationRows').innerHTML='<tr><td colspan="5"><div class="table-state"><strong>No validation fields returned</strong><small>The backend has not supplied document extraction results for this case.</small></div></td></tr>'; return; }
+    if (!Array.isArray(rows) || !rows.length) { $('validationRows').innerHTML='<tr><td colspan="5"><div class="table-state"><strong>No validation fields returned</strong><small>Document extraction results are not available for this case yet.</small></div></td></tr>'; return; }
     const allowed=has('can_view_sensitive');
     $('validationRows').innerHTML=rows.map(row=>{
       const sensitive=row.sensitive===true || /bvn|nin|account number|bank account/i.test(String(row.field_label || row.field || ''));
