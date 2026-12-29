@@ -235,6 +235,11 @@
         $('listNotice').className = 'notice error';
         $('listNotice').hidden = false;
       }
+      // A failed request must never leave the footer in its initial loading state.
+      if (state.type === type && $('resultSummary')) {
+        $('resultSummary').textContent = 'Archive unavailable';
+      }
+      if ($('pagination')) $('pagination').innerHTML = '';
     } finally {
       state.loading[type] = false;
       updateCounts();
