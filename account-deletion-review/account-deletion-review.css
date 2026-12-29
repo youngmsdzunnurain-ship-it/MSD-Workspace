@@ -192,3 +192,8 @@ body::before { opacity:.045; }
   .button { width:100%; }
   .permission-pill,.source-indicator { white-space:normal; }
 }
+
+.review-acknowledgement { display:flex; align-items:flex-start; gap:10px; margin:0 22px 14px; padding:13px 15px; border:1px solid #d7e1e8; border-radius:10px; background:#f7fafc; color:#354458; font-size:.82rem; line-height:1.55; cursor:pointer; }
+.review-acknowledgement input { flex:0 0 18px; width:18px; height:18px; margin:1px 0 0; accent-color:var(--color-primary); }
+.status-badge.unreadable,.status-badge.unverified { color:#4d5665; background:#e8edf2; }
+@media (max-width:640px) { .review-acknowledgement { margin-left:14px; margin-right:14px; } }
