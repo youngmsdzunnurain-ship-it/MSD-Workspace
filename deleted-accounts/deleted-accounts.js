@@ -324,6 +324,11 @@
     ]}
   ];
 
+  function maskName(value) {
+    return String(value || '').split(/\\s+/).filter(Boolean).map((part) =>
+      part.length > 1 ? part.charAt(0) + '•••' : part
+    ).join(' ');
+  }
   function redactSensitiveObject(value, allowed) {
     if (allowed || value === null || value === undefined) return value;
     if (Array.isArray(value)) return value.map((item) => redactSensitiveObject(item, false));
@@ -333,7 +338,8 @@
       const normalized = key.toLowerCase().replace(/[\\s-]+/g, '_');
       if (/^(email|email_address|admin_email)$/.test(normalized)) result[key] = maskEmail(child);
       else if (/(phone|mobile|telephone)/.test(normalized)) result[key] = maskPhone(child);
-      else if (/(account_number|bank_account|bvn|nin|national_id|card_number|secret|token|password)/.test(normalized)) result[key] = 'Restricted by viewing permissions';
+      else if (/^(name|full_name|first_name|last_name|beneficiary_name|reviewer_name|actor_name)$/.test(normalized)) result[key] = maskName(child);
+      else if (/(address|date_of_birth|dob|account_number|bank_account|bvn|nin|national_id|card_number|secret|token|password)/.test(normalized)) result[key] = 'Restricted by viewing permissions';
       else result[key] = redactSensitiveObject(child, false);
     });
     return result;
