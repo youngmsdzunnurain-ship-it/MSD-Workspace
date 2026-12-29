@@ -3,6 +3,7 @@
     dashboard: '/api/admin/dashboard',
     contributions: '/api/contributions',
     systemVariables: '/api/SystemVariables',
+    deletedAccounts: '/api/admin/deleted-accounts',
     market: null
   };
 
@@ -71,6 +72,20 @@
 
     getSystemVariables() {
       return post(API.systemVariables, 'get-variables');
+    },
+
+    getDeletedAccountRecords(type, page = 1, limit = 1000) {
+      const action = type === 'customer'
+        ? 'fetch-deleted-customer-records'
+        : 'fetch-deleted-admin-records';
+      return post(API.deletedAccounts, action, { page, limit });
+    },
+
+    getDeletedAccountAudit(type, id) {
+      const action = type === 'customer'
+        ? 'fetch-customer-deletion-audit'
+        : 'fetch-admin-deletion-audit';
+      return post(API.deletedAccounts, action, { id });
     },
 
     createSystemVariable(type, value, uses) {
