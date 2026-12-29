@@ -72,8 +72,8 @@ test('review sidebar follows the approved mobile drawer breakpoint and controls'
   const js = fs.readFileSync(path.join(__dirname, '../account-deletion-review/account-deletion-review.js'), 'utf8');
   assert.match(css, /@media\s*\(max-width:\s*1024px\)[\s\S]*?\.sidebar\s*\{\s*transform:\s*translateX\(-100%\)/);
   assert.match(css, /\.sidebar\.is-open\s*\{\s*transform:\s*translateX\(0\)/);
-  assert.match(js, /\$('sidebarToggle'\)/);
-  assert.match(js, /\$('sidebarClose'\)/);
-  assert.match(js, /\$('sidebarScrim'\)/);
+  assert.ok(js.includes("$('sidebarToggle')"));
+  assert.ok(js.includes("$('sidebarClose')"));
+  assert.ok(js.includes("$('sidebarScrim')"));
   assert.match(js, /addEventListener\('keydown'/);
 });
