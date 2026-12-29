@@ -14,7 +14,7 @@ The pages import `../Dashboard-Fix/admin-dashboard.css` and use the shared logo 
 
 ## Permission handling
 
-The dashboard navigation entry is hidden by default. It is revealed only when the backend permission response includes `permissions.can_review_deletion_requests === true` or `permissions.can_review_cfo_settlements === true`.
+The dashboard Account Deletion Requests navigation entry is hidden by default and is revealed only when the backend returns `permissions.can_review_deletion_requests === true`. The CFO settlement page is case-specific and requires a backend-provided request/case reference in its URL; CFO access is checked independently with `can_review_cfo_settlements`.
 
 The pages independently request permissions before retrieving protected records:
 - `can_review_deletion_requests`
