@@ -14,6 +14,10 @@
     return '•'.repeat(hiddenLength) + visible;
   }
 
+  function canDispatchConsent(template, permitted, reviewed) {
+    return !!template && !!(template.template_id || template.id) && permitted === true && reviewed === true;
+  }
+
   function canSettle(settlement) {
     return !!settlement && settlement.can_settle === true;
   }
@@ -57,6 +61,7 @@
   return Object.freeze({
     maskSensitive,
     canSettle,
+    canDispatchConsent,
     isAccountFrozen,
     paymentState,
     isConsentDocumentFile,
