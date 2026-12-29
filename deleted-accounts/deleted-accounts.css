@@ -3,26 +3,30 @@
    Dashboard-Fix/admin-dashboard.css. Keep one watermark per document. */
 :root { --archive-radius: 16px; --archive-shadow: 0 12px 34px rgba(18, 35, 63, .07); }
 html, body { min-height: 100%; }
-body { background: var(--color-bg); }
-.app-column, .deleted-main, .report-main { background: transparent; }
-.watermark {
+body {
+  background: #f4f8fa;
+  color-scheme: light;
+  position: relative;
+  isolation: isolate;
+}
+/* Match System Variables' proven watermark implementation.
+   It sits on the body canvas, behind the page shell, rather than
+   relying on an image nested below an opaque shell layer. */
+body::before {
+  content: "";
   position: fixed;
-  inset: 60px 0 54px var(--sidebar-width);
-  z-index: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  inset: 0;
+  z-index: -1;
   pointer-events: none;
-  overflow: hidden;
+  background-image: url("../images/skylelight-logo-transparent.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: min(78vw, 1050px) auto;
+  opacity: .10;
 }
-.watermark__mark { width: 100%; display: flex; align-items: center; justify-content: center; }
-.watermark img {
-  display: block;
-  width: min(72vw, 900px);
-  height: auto;
-  opacity: .21 !important;
-  filter: saturate(.9);
-}
+.app-column, .deleted-main, .report-main { background: transparent; }
+.deleted-main { background-color: rgba(244, 248, 250, .68); }
+.report-main { background-color: rgba(244, 248, 250, .68); }
 .sidebar { transform: translateX(0); }
 .app-column { margin-left: var(--sidebar-width); min-height: 100vh; min-height: 100dvh; }
 .sidebar__close { display: none; }
@@ -176,8 +180,7 @@ body { background: var(--color-bg); }
   .notice { margin-left: 17px; margin-right: 17px; }
 }
 @media (max-width: 620px) {
-  .watermark { inset: 60px 0 54px 0; }
-  .watermark img { width: min(94vw, 720px); opacity: .20 !important; }
+  body::before { background-size: min(94vw, 720px) auto; opacity: .10; }
   .archive-overview { grid-template-columns: 1fr 1fr; gap: 9px; }
   .overview-card { gap: 10px; padding: 13px 11px; }
   .overview-icon { flex-basis: 36px; width: 36px; height: 36px; border-radius: 10px; }
