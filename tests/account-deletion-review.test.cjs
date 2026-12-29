@@ -58,21 +58,22 @@ test('consent dispatch requires a valid template, permission and reviewer acknow
 });
 
 
+
 test('review pages preserve the approved Deleted Accounts watermark and page canvas', () => {
   const css = fs.readFileSync(path.join(__dirname, '../account-deletion-review/account-deletion-review.css'), 'utf8');
-  assert.match(css, /background-size:\\s*min\\(78vw,\\s*1050px\\)\\s*auto/);
-  assert.match(css, /opacity:\\s*\\.10/);
-  assert.match(css, /background-color:\\s*rgba\\(244,\\s*248,\\s*250,\\s*\\.68\\)/);
-  assert.doesNotMatch(css, /body::before\\s*\\{[^}]*opacity:\\s*\\.045/s);
+  assert.match(css, /background-size:\s*min\(78vw,\s*1050px\)\s*auto/);
+  assert.match(css, /opacity:\s*\.10/);
+  assert.match(css, /background-color:\s*rgba\(244,\s*248,\s*250,\s*\.68\)/);
+  assert.doesNotMatch(css, /body::before\s*\{[^}]*opacity:\s*\.045/s);
 });
 
 test('review sidebar follows the approved mobile drawer breakpoint and controls', () => {
   const css = fs.readFileSync(path.join(__dirname, '../account-deletion-review/account-deletion-review.css'), 'utf8');
   const js = fs.readFileSync(path.join(__dirname, '../account-deletion-review/account-deletion-review.js'), 'utf8');
-  assert.match(css, /@media\\s*\\(max-width:\\s*1024px\\)[\\s\\S]*?\\.sidebar\\s*\\{\\s*transform:\\s*translateX\\(-100%\\)/);
-  assert.match(css, /\\.sidebar\\.is-open\\s*\\{\\s*transform:\\s*translateX\\(0\\)/);
+  assert.match(css, /@media\s*\(max-width:\s*1024px\)[\s\S]*?\.sidebar\s*\{\s*transform:\s*translateX\(-100%\)/);
+  assert.match(css, /\.sidebar\.is-open\s*\{\s*transform:\s*translateX\(0\)/);
   assert.match(js, /\$('sidebarToggle'\)/);
   assert.match(js, /\$('sidebarClose'\)/);
   assert.match(js, /\$('sidebarScrim'\)/);
-  assert.match(js, /addEventListener\\('keydown'/);
+  assert.match(js, /addEventListener\('keydown'/);
 });
