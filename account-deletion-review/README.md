@@ -61,7 +61,7 @@ The shared `js/api.js` client uses authenticated POST requests with `credentials
 ## Security safeguards
 
 - Sensitive beneficiary fields (BVN, NIN and bank account) are masked unless the backend permission response explicitly grants `can_view_sensitive`.
-- The secret key is collected in a password input, sent only in the authenticated POST body, cleared from the input immediately, and never placed in a URL or application logs.
+- The secret key is collected in a dedicated password modal, sent only in the authenticated POST body, cleared from the input immediately, and never placed in a URL or application logs. No reusable secret-key prompt was found in the inspected existing frontend files, so this focused modal is the frontend fallback; the backend owner must confirm that the request uses the established server-side secret-key authorisation contract.
 - Payment submission is disabled while the request is processing.
 - The settlement idempotency key is stable for the case/version across retries. The backend must honour it and reject conflicting payload reuse.
 - Document upload uses multipart form data and reports actual browser upload progress. It accepts PDF, DOC and DOCX file types at the UI boundary; the backend must independently validate file type, size, content, malware and access.
