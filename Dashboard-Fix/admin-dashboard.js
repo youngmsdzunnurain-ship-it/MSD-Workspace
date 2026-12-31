@@ -82,6 +82,15 @@
 
   function showError() {
     els.errorBanner.hidden = false;
+    // Render intentional unavailable states instead of leaving loading skeletons.
+    els.adminDetailsBody.innerHTML =
+      '<div class="empty-state"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span>Administrator details will appear when dashboard data is available.</span></div>';
+    els.reportsGrid.innerHTML =
+      '<div class="empty-state"><i class="fa-solid fa-chart-column" aria-hidden="true"></i><span>Reports are temporarily unavailable. Retry when the connection is restored.</span></div>';
+    els.utilitiesGrid.innerHTML =
+      '<div class="empty-state"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i><span>Utilities are temporarily unavailable.</span></div>';
+    els.managementGrid.innerHTML =
+      '<div class="empty-state"><i class="fa-solid fa-users-gear" aria-hidden="true"></i><span>Management facilities are temporarily unavailable.</span></div>';
   }
 
   function hideError() {
