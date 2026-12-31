@@ -1,0 +1,11 @@
+/* Light polish only: no layout or colour changes */
+.panel{border-radius:18px;box-shadow:0 1px 2px #0b1f3a0a,0 8px 24px #0b1f3a0d}
+.row-list .row{border-radius:14px;transition:box-shadow .2s,transform .2s}
+.row-list .row:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0b1f3a1a}
+.row__title{line-height:1.35;letter-spacing:-.005em}
+.row__description,.row__meta{line-height:1.55}
+.row__metric-value{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.row__action{min-height:38px;border-radius:10px}
+.identity-strip{border-radius:14px}
+:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.row-list .row{transition:none;transform:none!important}}
