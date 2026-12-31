@@ -501,19 +501,8 @@ function animateValue(el, target, options) {
   }
 
   // ---- Backend integration point ---------------------------------------
-  // Not called anywhere in this build. When a real backend is available,
-  // swap the body of loadDashboard() above for something like:
-  //
-     function loadDashboard() {
-       showLoading();
-       fetchDashboardDataFromApi()
-        .then(function (data) { hideError(); applyDashboardData(data); })
-         .catch(function (err) {
-           console.error("Failed to load dashboard data:", err);
-          showError();
-           setSystemStatus("warning", "Unable to reach server");
-         });
-     }
+  // The standalone preview intentionally uses PREVIEW_DASHBOARD_DATA above.
+  // Reconnect the live API here only when integrating into the host app.
   
   // Per your note: this uses standard HTTP status codes (401 = not logged
   // in, 403 = logged in but not permitted) rather than a custom
