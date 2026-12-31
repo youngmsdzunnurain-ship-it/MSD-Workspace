@@ -450,38 +450,30 @@ function animateValue(el, target, options) {
   }
 
   /* ==========================================================
-     Demo data (UI-only build)
+     Standalone visual preview data
      ========================================================== */
-  // This build renders the dashboard from the static object below so it
-  // works on its own, with no backend required. When a real API is ready,
-  // point loadDashboard() at fetchDashboardDataFromApi() instead (see the
-  // "Backend integration point" comment further down) — the data shape
-  // below is exactly what that endpoint is expected to return.
-
-/* 
-
-  const DEMO_DASHBOARD_DATA = {
+  // The preview is intentionally free of invented personal or financial
+  // figures. It supplies the real dashboard card structure with neutral
+  // unavailable values until the host application provides live data.
+  const PREVIEW_DASHBOARD_DATA = {
     admin: {
-      id: "ADM001",
-      name: "John Ella",
-      email: "john.ella@skylelight.com",
-      role: "Founder",
-      status: "Account active",
-      shareholding: "2,000 shares | 20%",
-      welcome_message: "Manage and monitor the SkyleLight platform from your administration dashboard."
+      name: "Administrator",
+      role: "Account overview",
+      status: "Live profile data unavailable",
+      welcome_message: "Explore the SkyleLight administration workspace. Live account information appears when the dashboard is connected to the application."
     },
-    system: { status: "online", message: "All systems operational" },
-    notifications: { unread: 4 },
+    system: { status: "warning", message: "Preview mode · live data unavailable" },
+    notifications: { unread: 0 },
     reports: [
-      { id: "all_users", icon: "fa-users", title: "All Users", type: "metric", icon_style: "primary", value: 2868345 },
-      { id: "active_users", icon: "fa-user-check", title: "Active Users", type: "metric", icon_style: "success", value: 2868200 },
-      { id: "inactive_users", icon: "fa-user-slash", title: "Non-Active Users", type: "metric", icon_style: "danger", value: 145 },
-      { id: "monthly_credits", icon: "fa-arrow-trend-up", title: "Monthly Credits", type: "metric", icon_style: "success", value: 5867500, prefix: "\u20a6", meta: "5 Oct 2026" },
-      { id: "monthly_debits", icon: "fa-arrow-trend-down", title: "Monthly Debits", type: "metric", icon_style: "danger", value: 3245800, prefix: "\u20a6", meta: "Sept 2026" },
-      { id: "net_income", icon: "fa-database", title: "Net Income", type: "metric", icon_style: "primary", value: 2621700, prefix: "\u20a6", meta: "Sept 2026" },
-      { id: "account_reconciliation", icon: "fa-arrows-rotate", title: "Account Reconciliation", type: "status", icon_style: "primary", status_label: "OK", status_state: "success" },
-      { id: "system_security", icon: "fa-shield-halved", title: "System Security", type: "status", icon_style: "violet", status_label: "OK", status_state: "success" },
-      { id: "database_security", icon: "fa-database", title: "Database Security", type: "status", icon_style: "accent", status_label: "OK", status_state: "success" }
+      { id: "all_users", icon: "fa-users", title: "All Users", type: "metric", icon_style: "primary", value: null, meta: "Live data unavailable" },
+      { id: "active_users", icon: "fa-user-check", title: "Active Users", type: "metric", icon_style: "success", value: null, meta: "Live data unavailable" },
+      { id: "inactive_users", icon: "fa-user-slash", title: "Non-Active Users", type: "metric", icon_style: "danger", value: null, meta: "Live data unavailable" },
+      { id: "monthly_credits", icon: "fa-arrow-trend-up", title: "Monthly Credits", type: "metric", icon_style: "success", value: null, prefix: "₦", meta: "Live data unavailable" },
+      { id: "monthly_debits", icon: "fa-arrow-trend-down", title: "Monthly Debits", type: "metric", icon_style: "danger", value: null, prefix: "₦", meta: "Live data unavailable" },
+      { id: "net_income", icon: "fa-database", title: "Net Income", type: "metric", icon_style: "primary", value: null, prefix: "₦", meta: "Live data unavailable" },
+      { id: "account_reconciliation", icon: "fa-arrows-rotate", title: "Account Reconciliation", type: "status", icon_style: "primary", status_label: "Awaiting data", status_state: "warning" },
+      { id: "system_security", icon: "fa-shield-halved", title: "System Security", type: "status", icon_style: "violet", status_label: "Awaiting data", status_state: "warning" },
+      { id: "database_security", icon: "fa-database", title: "Database Security", type: "status", icon_style: "accent", status_label: "Awaiting data", status_state: "warning" }
     ],
     utilities: [
       { id: "contribution", icon: "fa-hand-holding-dollar", title: "Contribution", description: "View and manage staff contributions.", action_label: "Open" },
@@ -489,31 +481,24 @@ function animateValue(el, target, options) {
       { id: "shares", icon: "fa-chart-pie", title: "Shares", description: "View shareholding and equity records.", action_label: "Open" }
     ],
     management: [
-      { id: "add_admins", icon: "fa-user-plus", title: "Add Admins", description: "Create and configure new administrator accounts.", action_label: "Open" },
+      { id: "add_admins", icon: "fa-user-plus", title: "Add Admins", description: "Create and configure administrator accounts.", action_label: "Open" },
       { id: "feedback", icon: "fa-comment-dots", title: "Feedback", description: "Review feedback submitted across the platform.", action_label: "Open" },
       { id: "security", icon: "fa-lock", title: "Security", description: "Configure access and security policies.", action_label: "Open" },
       { id: "transactions", icon: "fa-money-bill-transfer", title: "Transactions", description: "Review platform transaction activity.", action_label: "Open" }
     ]
   };
 
-*/
-
   /* ==========================================================
      Data loading
      ========================================================== */
-/*
-
   function loadDashboard() {
     showLoading();
-
-    // Brief delay so the loading skeletons are visible, then render the
-    // static demo data. No network request is made in this UI-only build.
     window.setTimeout(function () {
       hideError();
-      applyDashboardData(DEMO_DASHBOARD_DATA);
-    }, 300);
+      applyDashboardData(PREVIEW_DASHBOARD_DATA);
+      setSystemStatus("warning", "Preview mode · live data unavailable");
+    }, 180);
   }
-*/
 
   // ---- Backend integration point ---------------------------------------
   // Not called anywhere in this build. When a real backend is available,
