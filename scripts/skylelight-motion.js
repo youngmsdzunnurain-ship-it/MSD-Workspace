@@ -15,8 +15,8 @@
     .sl-ripple{position:fixed;border-radius:50%;pointer-events:none;z-index:9999;background:#3b82f655}
   }
   @media (hover:hover) and (prefers-reduced-motion:no-preference){
-    .row-list .row:hover,.card:hover{translate:0 -4px;box-shadow:0 14px 28px #0b1f3a22;border-color:#3b82f666}
-    .row:hover .row__icon{scale:1.12;rotate:-6deg}
+    .row-list .row:hover,.card:hover{translate:0 -2px;box-shadow:0 8px 18px #0b1f3a1a;border-color:#3b82f666}
+    .row:hover .row__icon{scale:1.05}
     :where(${PRESS}):hover{translate:0 -1px;box-shadow:0 6px 16px #0b1f3a26}
     .sidebar__link:hover{padding-left:1.25rem}
     tbody tr:hover{background:#3b82f612}

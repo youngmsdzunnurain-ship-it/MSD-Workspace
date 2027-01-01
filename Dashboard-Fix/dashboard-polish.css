@@ -172,3 +172,23 @@ body{
 @media(prefers-reduced-motion:reduce){
   .row,.icon-btn,.admin-menu__trigger,.sidebar__link{transition:none!important;transform:none!important}
 }
+
+/* zigzag-v1: admin card border, photo frame, calm hover */
+#admin-details{position:relative;border-color:transparent!important}
+#admin-details .identity-strip{border:0!important}
+#admin-details::after{content:"";position:absolute;inset:-2px;pointer-events:none;
+ --h:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='5'%3E%3Cpath d='M0 4L5 1L10 4' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E");
+ --v:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='10'%3E%3Cpath d='M4 0L1 5L4 10' fill='none' stroke='black' stroke-width='1.4'/%3E%3C/svg%3E");
+ background:linear-gradient(110deg,#7dd3fc,#0ea5e9,#0b1f5c,#0ea5e9,#7dd3fc) 0 0/300% 100%;
+ -webkit-mask:var(--h) top/10px 5px repeat-x,var(--h) bottom/10px 5px repeat-x,var(--v) left/5px 10px repeat-y,var(--v) right/5px 10px repeat-y;
+ mask:var(--h) top/10px 5px repeat-x,var(--h) bottom/10px 5px repeat-x,var(--v) left/5px 10px repeat-y,var(--v) right/5px 10px repeat-y;
+ animation:sl-light 7s linear infinite}
+@keyframes sl-light{to{background-position:150% 0}}
+#admin-details .identity-strip__photo-panel{display:grid;place-items:center;padding:16px;background:#08173d;border-radius:16px}
+#admin-details .identity-strip__photo-wrap{position:relative;display:grid;place-items:center;width:132px;height:132px;overflow:visible;background:none;box-shadow:none}
+#admin-details .identity-strip__photo-wrap::before{content:"";position:absolute;inset:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 132' fill='none' stroke='%2338bdf8'%3E%3Ccircle cx='66' cy='66' r='50' stroke-width='4'/%3E%3Ccircle cx='66' cy='66' r='56' stroke='%237dd3fc' stroke-dasharray='60 14 24 14'/%3E%3Ccircle cx='66' cy='66' r='61' stroke='%230ea5e9' stroke-width='1.5' stroke-dasharray='34 62'/%3E%3Cpath d='M22 24L12 14H2M110 24l10-10h10M22 108l-10 10H2M110 108l10 10h10M5 66H1M127 66h4'/%3E%3Cg fill='%237dd3fc' stroke='none'%3E%3Ccircle cx='3' cy='14' r='2.5'/%3E%3Ccircle cx='129' cy='14' r='2.5'/%3E%3Ccircle cx='3' cy='118' r='2.5'/%3E%3Ccircle cx='129' cy='118' r='2.5'/%3E%3C/g%3E%3C/svg%3E") center/100% no-repeat}
+#admin-details .identity-strip__portrait{width:94px!important;height:94px!important;border-radius:50%!important;border:0;object-fit:cover}
+#admin-details .identity-strip__photo-wrap button{z-index:2}
+.row-list .row:hover{transform:none!important}
+@media (hover:none){.row-list .row:hover,.panel:hover{transform:none!important;translate:none!important}}
+@media (prefers-reduced-motion:reduce){#admin-details::after{animation:none}}
